@@ -1,0 +1,42 @@
+# Python derleme ve önbellek dosyaları
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Derleme ve paketleme çıktıları
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+
+# Sanal ortamlar ve yerel ortam ayarları
+venv/
+.venv/
+env/
+ENV/
+.env
+.env.*
+
+# Test, kapsam ve araç önbellekleri
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.log
+.ipynb_checkpoints/
+
+# Düzenleyici ve işletim sistemi dosyaları
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Çıktılar; boş klasör yer tutucusunu koru
+output/*
+!output/.gitkeep
