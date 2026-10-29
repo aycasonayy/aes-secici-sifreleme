@@ -1,4 +1,129 @@
-"""Bölge koordinatları, nonce, tag ve salt bilgilerinin JSON olarak saklanması için ayrılmış modüldür."""
+"""Şifreli görüntülere ait metadata kayıtlarını yönetir."""
 
-# TODO: Üst veri biçimini tanımla.
-# TODO: JSON kaydetme ve okuma işlemlerini ekle.
+import json
+import os
+import tempfile
+from pathlib import Path
+
+REQUIRED_FIELDS = {"version", "kdf", "image_shape", "regions", "image_hmac"}
+KDF_FIELDS = {"algorithm", "iterations", "salt", "key_check"}
+REGION_FIELDS = {"id", "label", "box", "nonce", "tag"}
+FORBIDDEN_FIELDS = {"password", "parola", "secret", "secret_key", "private_key", "aes_key", "enc_key", "mac_key"}
+
+
+def assert_no_secrets(data):
+    """JSON içindeki gizli anahtar/parola isimli alanları reddeder."""
+    if isinstance(data, dict):
+        for name, value in data.items():
+            if str(name).lower() in FORBIDDEN_FIELDS:
+                raise ValueError(f"Gizli bilgi alanı metadata'ya yazılamaz: {name}")
+            assert_no_secrets(value)
+    elif isinstance(data, (list, tuple)):
+        for value in data:
+            assert_no_secrets(value)
+
+
+def _is_hex(value, byte_length):
+    if not isinstance(value, str) or len(value) != 2 * byte_length:
+        return False
+    try:
+        bytes.fromhex(value)
+    except ValueError:
+        return False
+    return True
+
+
+def validate_metadata(data):
+    """Metadata biçimini denetler; kriptografik doğrulama yapmaz."""
+    if not isinstance(data, dict):
+        raise ValueError("Metadata bir JSON nesnesi olmalıdır.")
+    assert_no_secrets(data)
+
+    if not REQUIRED_FIELDS.issubset(data):
+        raise ValueError(f"Eksik metadata alanları: {sorted(REQUIRED_FIELDS - data.keys())}")
+    if type(data["version"]) is not int or data["version"] != 1:
+        raise ValueError("Desteklenmeyen metadata sürümü.")
+
+    kdf = data["kdf"]
+    if not isinstance(kdf, dict) or not KDF_FIELDS.issubset(kdf):
+        raise ValueError("Eksik veya geçersiz KDF bilgileri.")
+    if kdf["algorithm"] != "PBKDF2-HMAC-SHA256":
+        raise ValueError("Desteklenmeyen KDF algoritması.")
+    if type(kdf["iterations"]) is not int or kdf["iterations"] < 1:
+        raise ValueError("Geçersiz PBKDF2 iterasyon sayısı.")
+    if not _is_hex(kdf["salt"], 16):
+        raise ValueError("Salt 16 baytlık hex metin olmalıdır.")
+    if not _is_hex(kdf["key_check"], 32):
+        raise ValueError("Key check 32 baytlık hex metin olmalıdır.")
+
+    shape = data["image_shape"]
+    if (not isinstance(shape, list) or len(shape) not in (2, 3)
+            or any(type(n) is not int or n < 1 for n in shape)):
+        raise ValueError("Geçersiz görüntü boyutu.")
+    if len(shape) == 3 and shape[2] not in (1, 3, 4):
+        raise ValueError("Desteklenmeyen kanal sayısı.")
+    height, width = shape[:2]
+
+    regions = data["regions"]
+    if not isinstance(regions, list):
+        raise ValueError("Bölgeler liste olmalıdır.")
+    seen = set()
+    for region in regions:
+        if not isinstance(region, dict) or not REGION_FIELDS.issubset(region):
+            raise ValueError("Eksik bölge bilgileri.")
+        if not isinstance(region["id"], (str, int)) or isinstance(region["id"], bool) or not str(region["id"]):
+            raise ValueError("Geçersiz bölge kimliği.")
+        if str(region["id"]) in seen:
+            raise ValueError("Tekrarlanan bölge kimliği.")
+        seen.add(str(region["id"]))
+        if not isinstance(region["label"], str):
+            raise ValueError("Geçersiz bölge etiketi.")
+        box = region["box"]
+        if (not isinstance(box, list) or len(box) != 4
+                or any(type(n) is not int for n in box)):
+            raise ValueError("Bölge koordinatları [x, y, w, h] olmalıdır.")
+        x, y, w, h = box
+        if x < 0 or y < 0 or w <= 0 or h <= 0 or x + w > width or y + h > height:
+            raise ValueError("Bölge görüntü sınırlarının dışında.")
+        if not _is_hex(region["nonce"], 12):
+            raise ValueError("Nonce 12 baytlık hex metin olmalıdır.")
+        if not _is_hex(region["tag"], 16):
+            raise ValueError("GCM tag 16 baytlık hex metin olmalıdır.")
+
+    if not _is_hex(data["image_hmac"], 32):
+        raise ValueError("Image HMAC 32 baytlık hex metin olmalıdır.")
+    return True
+
+
+def save_metadata(data, image_path):
+    """Metadata'yı görüntünün yanında .meta.json dosyasına kaydeder."""
+    validate_metadata(data)
+    image_path = Path(image_path)
+    target = image_path.with_suffix(".meta.json")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    tmp_name = None
+    try:
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=target.parent,
+                                         prefix=".metadata-", suffix=".tmp",
+                                         delete=False) as handle:
+            tmp_name = handle.name
+            json.dump(data, handle, ensure_ascii=False, indent=2)
+            handle.write("\n")
+        os.replace(tmp_name, target)
+    finally:
+        if tmp_name is not None and os.path.exists(tmp_name):
+            os.unlink(tmp_name)
+    return target
+
+
+def load_metadata(image_path):
+    """Görüntü yoluna karşılık gelen metadata dosyasını okur ve kontrol eder."""
+    path = Path(image_path)
+    target = path if path.name.endswith(".meta.json") else path.with_suffix(".meta.json")
+    try:
+        with target.open("r", encoding="utf-8") as handle:
+            data = json.load(handle)
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Metadata okunamadı: {exc}") from exc
+    validate_metadata(data)
+    return data
