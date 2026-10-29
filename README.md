@@ -19,15 +19,23 @@ aes-secici-sifreleme/
 │   ├── exp2_kdf.py
 │   ├── exp3_ecb_vs_gcm.py
 │   ├── exp4_roi.py
-│   └── exp5_png_vs_jpeg.py
+│   ├── exp5_png_vs_jpeg.py
+│   ├── prepare_selected.py
+│   ├── visualize_labels.py
+│   └── migrate_labels.py
 ├── images/
-│   └── .gitkeep
+│   └── selected/
+│       ├── image_01.png
+│       ├── ...
+│       └── labels.json
 ├── output/
+│   ├── label_check/
 │   └── .gitkeep
 ├── docs/
 │   ├── notlar.md
 │   ├── literatur.md
-│   └── tasarim.md
+│   ├── tasarim.md
+│   └── deney_sonuclari.md
 ├── requirements.txt
 ├── README.md
 └── .gitignore
@@ -68,3 +76,5 @@ Bağımlılıkları yükleyin:
 ```bash
 pip install -r requirements.txt
 ```
+
+Mevcut görüntü ve etiket adlarını yeni biçime geçirmek için proje kökünde önce `python experiments/migrate_labels.py` komutunu çalıştırın. Dönüşüm, `images/selected/etiketler.json` dosyasını `images/selected/labels.json` biçimine, `goruntu_XX.png` adlarını `image_XX.png` biçimine çevirir.

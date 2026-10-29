@@ -30,7 +30,7 @@ AAD şifrelenmez ancak doğrulama etiketine bağlanır. Böylece koordinatların
 
 ## Metadata Formatı
 
-Şifreli görüntüyle aynı temel ada sahip ayrı bir JSON dosyası kullanılacaktır. Örneğin `goruntu_01.png` için metadata dosyası `goruntu_01.json` olacaktır. Bu ayrım, piksel verisinin PNG içinde kayıpsız saklanmasını ve çözme parametrelerinin açık bir yapıda taşınmasını sağlar.
+Şifreli görüntüyle aynı temel ada sahip ayrı bir JSON dosyası kullanılacaktır. Örneğin `image_01.png` için metadata dosyası `image_01.json` olacaktır. Bu ayrım, piksel verisinin PNG içinde kayıpsız saklanmasını ve çözme parametrelerinin açık bir yapıda taşınmasını sağlar.
 
 Aşağıdaki örnekte hex değerler yalnızca biçimi göstermek amacıyla verilmiştir; gerçek kullanımda rastgele üretilmeli ve şifreleme sonucundan alınmalıdır.
 

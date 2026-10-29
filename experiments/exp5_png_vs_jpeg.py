@@ -10,108 +10,108 @@ import numpy as np
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-from exp4_roi import kutu_kirp
+from exp4_roi import clip_box
 
 
-def kaydet_oku(yol, goruntu, parametreler=None):
+def save_and_read(path, image, parameters=None):
     """Görüntüyü belirtilen biçimde kaydeder ve diskten tekrar okur."""
-    if not cv2.imwrite(str(yol), goruntu, parametreler or []):
-        raise OSError(f"Görüntü kaydedilemedi: {yol}")
-    okunan = cv2.imread(str(yol))
-    if okunan is None:
-        raise OSError(f"Kaydedilen görüntü okunamadı: {yol}")
-    return okunan
+    if not cv2.imwrite(str(path), image, parameters or []):
+        raise OSError(f"Görüntü kaydedilemedi: {path}")
+    loaded_image = cv2.imread(str(path))
+    if loaded_image is None:
+        raise OSError(f"Kaydedilen görüntü okunamadı: {path}")
+    return loaded_image
 
 
-def bolge_sec(yol, W, H):
+def select_region(path, W, H):
     """İlk etiket kutusunu; etiket yoksa merkezde en çok 100x100 bölge seçer."""
-    etiket_yolu = Path("images/secilen/etiketler.json")
-    kutular = []
-    if etiket_yolu.is_file():
-        with etiket_yolu.open(encoding="utf-8-sig") as dosya:
-            etiketler = json.load(dosya)
-        kutular = etiketler.get(yol.name, {}).get("kutular", [])
-    if kutular:
-        kutu = kutu_kirp(kutular[0]["bbox"], W, H)
-        if kutu[2] == 0 or kutu[3] == 0:
+    label_path = Path("images/selected/labels.json")
+    boxes = []
+    if label_path.is_file():
+        with label_path.open(encoding="utf-8-sig") as file:
+            labels = json.load(file)
+        boxes = labels.get(path.name, {}).get("boxes", [])
+    if boxes:
+        box = clip_box(boxes[0]["bbox"], W, H)
+        if box[2] == 0 or box[3] == 0:
             raise ValueError("İlk etiket kutusu kırpıldıktan sonra boş kaldı.")
-        return kutu
+        return box
     print("Etiket kutusu bulunamadı; görüntünün merkezindeki bölge kullanılacak.")
     w, h = min(100, W), min(100, H)
-    return kutu_kirp([(W - w) // 2, (H - h) // 2, w, h], W, H)
+    return clip_box([(W - w) // 2, (H - h) // 2, w, h], W, H)
 
 
 def main():
-    ayristirici = argparse.ArgumentParser(description=__doc__)
-    ayristirici.add_argument("--goruntu", default="images/secilen/goruntu_01.png",
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--image", default="images/selected/image_01.png",
                             help="İşlenecek görüntünün yolu.")
-    args = ayristirici.parse_args()
-    yol = Path(args.goruntu)
-    goruntu = cv2.imread(str(yol)) if yol.is_file() else None
-    if goruntu is None:
-        raise ValueError(f"Görüntü bulunamadı veya okunamadı: {yol}")
-    H, W = goruntu.shape[:2]
-    cikti = Path("output")
-    cikti.mkdir(parents=True, exist_ok=True)
+    args = parser.parse_args()
+    path = Path(args.image)
+    image = cv2.imread(str(path)) if path.is_file() else None
+    if image is None:
+        raise ValueError(f"Görüntü bulunamadı veya okunamadı: {path}")
+    H, W = image.shape[:2]
+    output_dir = Path("output")
+    output_dir.mkdir(parents=True, exist_ok=True)
 
     print("--- BÖLÜM A — PNG ve JPEG kayıp karşılaştırması ---")
     print("Farklı değer sayısı, BGR kanallarındaki tekil değerler üzerinden hesaplanır.")
     print(f"{'Biçim':<12} | {'Farklı değer':>14} | {'Oran (%)':>10} | "
           f"{'En büyük fark':>14} | {'Boyut (KB)':>12}")
     print("-" * 76)
-    bicimler = (
-        ("PNG", "karsilastirma.png", []),
-        ("JPEG 95", "karsilastirma_95.jpg", [cv2.IMWRITE_JPEG_QUALITY, 95]),
-        ("JPEG 75", "karsilastirma_75.jpg", [cv2.IMWRITE_JPEG_QUALITY, 75]),
+    formats = (
+        ("PNG", "comparison.png", []),
+        ("JPEG 95", "comparison_95.jpg", [cv2.IMWRITE_JPEG_QUALITY, 95]),
+        ("JPEG 75", "comparison_75.jpg", [cv2.IMWRITE_JPEG_QUALITY, 75]),
     )
-    for ad, dosya_adi, parametreler in bicimler:
-        hedef = cikti / dosya_adi
-        okunan = kaydet_oku(hedef, goruntu, parametreler)
+    for name, filename, parameters in formats:
+        target = output_dir / filename
+        loaded_image = save_and_read(target, image, parameters)
         # İşaretsiz baytlarda çıkarma taşmasını önlemek için türü genişlet.
-        fark = np.abs(goruntu.astype(np.int16) - okunan.astype(np.int16))
-        farkli = np.count_nonzero(fark)
-        oran = 100 * farkli / goruntu.size
-        print(f"{ad:<12} | {farkli:>14d} | {oran:>10.4f} | "
-              f"{int(fark.max()):>14d} | {hedef.stat().st_size / 1024:>12.2f}")
+        difference = np.abs(image.astype(np.int16) - loaded_image.astype(np.int16))
+        different_count = np.count_nonzero(difference)
+        ratio = 100 * different_count / image.size
+        print(f"{name:<12} | {different_count:>14d} | {ratio:>10.4f} | "
+              f"{int(difference.max()):>14d} | {target.stat().st_size / 1024:>12.2f}")
 
     print("\n--- BÖLÜM B — Şifreli bölge ve bütünlük doğrulaması ---")
-    kutu = bolge_sec(yol, W, H)
-    x, y, w, h = kutu
-    print(f"Kullanılan bölge [x, y, w, h]: {kutu}")
-    bolge = goruntu[y:y + h, x:x + w].copy()
-    anahtar = AESGCM.generate_key(bit_length=256)
+    box = select_region(path, W, H)
+    x, y, w, h = box
+    print(f"Kullanılan bölge [x, y, w, h]: {box}")
+    region = image[y:y + h, x:x + w].copy()
+    key = AESGCM.generate_key(bit_length=256)
     nonce = os.urandom(12)
-    aad = json.dumps({"kutu": kutu, "boyut": [W, H]},
+    aad = json.dumps({"box": box, "size": [W, H]},
                      sort_keys=True, separators=(",", ":")).encode("utf-8")
-    aes = AESGCM(anahtar)
-    sifreli = aes.encrypt(nonce, bolge.tobytes(), aad)
-    sifreli_veri, tag = sifreli[:-16], sifreli[-16:]
-    sifreli_goruntu = goruntu.copy()
-    sifreli_goruntu[y:y + h, x:x + w] = np.frombuffer(
-        sifreli_veri, dtype=np.uint8
-    ).reshape(bolge.shape)
+    aes = AESGCM(key)
+    ciphertext = aes.encrypt(nonce, region.tobytes(), aad)
+    encrypted_data, tag = ciphertext[:-16], ciphertext[-16:]
+    encrypted_image = image.copy()
+    encrypted_image[y:y + h, x:x + w] = np.frombuffer(
+        encrypted_data, dtype=np.uint8
+    ).reshape(region.shape)
 
     # Anahtar, nonce, AAD ve etiket bu deney boyunca yalnızca bellekte tutulur.
     # Kaydedilen PNG tek başına sonradan çözme için yeterli değildir.
-    denemeler = (
-        ("PNG", "sifreli_bolge.png", []),
-        ("JPEG", "sifreli_bolge_95.jpg", [cv2.IMWRITE_JPEG_QUALITY, 95]),
+    trials = (
+        ("PNG", "encrypted_region.png", []),
+        ("JPEG", "encrypted_region_95.jpg", [cv2.IMWRITE_JPEG_QUALITY, 95]),
     )
-    for ad, dosya_adi, parametreler in denemeler:
-        okunan = kaydet_oku(cikti / dosya_adi, sifreli_goruntu, parametreler)
-        okunan_bolge = okunan[y:y + h, x:x + w].tobytes()
+    for name, filename, parameters in trials:
+        loaded_image = save_and_read(output_dir / filename, encrypted_image, parameters)
+        loaded_region = loaded_image[y:y + h, x:x + w].tobytes()
         try:
-            cozulmus = aes.decrypt(nonce, okunan_bolge + tag, aad)
+            decrypted = aes.decrypt(nonce, loaded_region + tag, aad)
         except InvalidTag:
-            print(f"✘ {ad}: bütünlük doğrulaması başarısız (InvalidTag) – veri bozulmuş")
+            print(f"✘ {name}: bütünlük doğrulaması başarısız (InvalidTag) – veri bozulmuş")
         else:
-            ayni = cozulmus == bolge.tobytes()
-            print(f"✔ {ad}: bölge başarıyla çözüldü, orijinalle birebir aynı: {ayni}")
-    print(f"Şifreli PNG görüntüsü kaydedildi: {cikti / 'sifreli_bolge.png'}")
+            identical = decrypted == region.tobytes()
+            print(f"✔ {name}: bölge başarıyla çözüldü, orijinalle birebir aynı: {identical}")
+    print(f"Şifreli PNG görüntüsü kaydedildi: {output_dir / 'encrypted_region.png'}")
 
 
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, KeyError, TypeError, cv2.error) as hata:
-        raise SystemExit(f"Hata: {hata}") from None
+    except (OSError, ValueError, KeyError, TypeError, cv2.error) as error:
+        raise SystemExit(f"Hata: {error}") from None

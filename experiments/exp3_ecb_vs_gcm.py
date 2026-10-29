@@ -5,6 +5,10 @@ import os
 from pathlib import Path
 
 import cv2
+import matplotlib
+
+# Görseli pencere açmadan kaydet; Tcl/Tk kurulumu gerektirmez.
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
@@ -14,30 +18,30 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 key = os.urandom(32)
 
 
-def ecb_sifrele(img):
+def ecb_encrypt(image):
     """ECB çıktısını görselleştirmek için girişle aynı boyutta dizi döndürür."""
-    veri = img.tobytes()
-    dolgulu = veri + b"\x00" * ((-len(veri)) % 16)
-    sifreleyici = Cipher(algorithms.AES(key), modes.ECB()).encryptor()
-    sifreli = sifreleyici.update(dolgulu) + sifreleyici.finalize()
-    return np.frombuffer(sifreli[:len(veri)], dtype=np.uint8).reshape(img.shape)
+    data = image.tobytes()
+    padded_data = data + b"\x00" * ((-len(data)) % 16)
+    encryptor = Cipher(algorithms.AES(key), modes.ECB()).encryptor()
+    ciphertext = encryptor.update(padded_data) + encryptor.finalize()
+    return np.frombuffer(ciphertext[:len(data)], dtype=np.uint8).reshape(image.shape)
 
 
-def gcm_sifrele(img):
+def gcm_encrypt(image):
     """Yeni nonce ile GCM çıktısının etiket dışındaki bölümünü görselleştirir."""
-    sifreli = AESGCM(key).encrypt(os.urandom(12), img.tobytes(), None)
+    ciphertext = AESGCM(key).encrypt(os.urandom(12), image.tobytes(), None)
     # Etiketi atılan bu görsel, şifre çözme için saklanacak bir çıktı değildir.
-    return np.frombuffer(sifreli[:-16], dtype=np.uint8).reshape(img.shape)
+    return np.frombuffer(ciphertext[:-16], dtype=np.uint8).reshape(image.shape)
 
 
 def main():
-    kok = Path(__file__).resolve().parent.parent
-    girdi = kok / "images" / "secilen" / "goruntu_01.png"
-    if not girdi.is_file():
-        raise SystemExit(f"Hata: Gerçek görüntü bulunamadı: {girdi}")
-    gercek = cv2.imread(str(girdi))
-    if gercek is None:
-        raise SystemExit(f"Hata: Görüntü okunamadı: {girdi}")
+    root = Path(__file__).resolve().parent.parent
+    input_path = root / "images" / "selected" / "image_01.png"
+    if not input_path.is_file():
+        raise SystemExit(f"Hata: Gerçek görüntü bulunamadı: {input_path}")
+    real_image = cv2.imread(str(input_path))
+    if real_image is None:
+        raise SystemExit(f"Hata: Görüntü okunamadı: {input_path}")
 
     test = np.full((400, 400, 3), 255, dtype=np.uint8)
     cv2.circle(test, (110, 110), 70, (70, 70, 220), thickness=-1)
@@ -45,21 +49,20 @@ def main():
     cv2.putText(test, "KVKK", (35, 320), cv2.FONT_HERSHEY_SIMPLEX,
                 2.4, (0, 0, 0), 8, cv2.LINE_AA)
 
-    figur, eksenler = plt.subplots(2, 3, figsize=(12, 8))
-    for satir, (ad, img) in enumerate((("Test görüntüsü", test), ("Gerçek görüntü", gercek))):
-        goruntuler = (img, ecb_sifrele(img), gcm_sifrele(img))
-        for sutun, (baslik, goruntu) in enumerate(zip(("Orijinal", "AES-ECB", "AES-GCM"), goruntuler)):
-            eksen = eksenler[satir, sutun]
-            eksen.imshow(cv2.cvtColor(goruntu, cv2.COLOR_BGR2RGB))
-            eksen.set_title(f"{ad} — {baslik}")
-            eksen.axis("off")
-    figur.tight_layout()
-    cikti = kok / "output" / "ecb_vs_gcm.png"
-    cikti.parent.mkdir(parents=True, exist_ok=True)
-    figur.savefig(cikti, dpi=150)
-    print(f"Karşılaştırma figürü kaydedildi: {cikti}")
-    plt.show()
-    plt.close(figur)
+    figure, axes = plt.subplots(2, 3, figsize=(12, 8))
+    for row, (name, image) in enumerate((("Test görüntüsü", test), ("Gerçek görüntü", real_image))):
+        images = (image, ecb_encrypt(image), gcm_encrypt(image))
+        for column, (title, image) in enumerate(zip(("Orijinal", "AES-ECB", "AES-GCM"), images)):
+            axis = axes[row, column]
+            axis.imshow(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
+            axis.set_title(f"{name} — {title}")
+            axis.axis("off")
+    figure.tight_layout()
+    output_dir = root / "output" / "ecb_vs_gcm.png"
+    output_dir.parent.mkdir(parents=True, exist_ok=True)
+    figure.savefig(output_dir, dpi=150)
+    print(f"Karşılaştırma figürü kaydedildi: {output_dir}")
+    plt.close(figure)
 
 
 if __name__ == "__main__":

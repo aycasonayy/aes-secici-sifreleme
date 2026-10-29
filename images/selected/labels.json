@@ -1,13 +1,13 @@
 {
-  "goruntu_01.png": {
-    "orijinal": "00493f6c61b373d3_jpg.rf.b01bd9a4068c28af4525d7d3fe6551d6.jpg",
-    "boyut": [
+  "image_01.png": {
+    "source_file": "00493f6c61b373d3_jpg.rf.b01bd9a4068c28af4525d7d3fe6551d6.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "license-plate",
+        "label": "license-plate",
         "bbox": [
           373,
           363,
@@ -17,15 +17,15 @@
       }
     ]
   },
-  "goruntu_02.png": {
-    "orijinal": "0083e919337aebb0_jpg.rf.41f216b70c0a75e68177181d42ed77b3.jpg",
-    "boyut": [
+  "image_02.png": {
+    "source_file": "0083e919337aebb0_jpg.rf.41f216b70c0a75e68177181d42ed77b3.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "license-plate",
+        "label": "license-plate",
         "bbox": [
           203,
           365,
@@ -35,15 +35,15 @@
       }
     ]
   },
-  "goruntu_03.png": {
-    "orijinal": "0092a20b63799744_jpg.rf.b53be6d4611d4115ffe04632fdf738d3.jpg",
-    "boyut": [
+  "image_03.png": {
+    "source_file": "0092a20b63799744_jpg.rf.b53be6d4611d4115ffe04632fdf738d3.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "license-plate",
+        "label": "license-plate",
         "bbox": [
           0,
           393,
@@ -52,7 +52,7 @@
         ]
       },
       {
-        "sinif": "license-plate",
+        "label": "license-plate",
         "bbox": [
           459,
           516,
@@ -62,15 +62,15 @@
       }
     ]
   },
-  "goruntu_04.png": {
-    "orijinal": "00a09b822d470896_jpg.rf.ac827c3f1b67f4fb2c07a13130d046d7.jpg",
-    "boyut": [
+  "image_04.png": {
+    "source_file": "00a09b822d470896_jpg.rf.ac827c3f1b67f4fb2c07a13130d046d7.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "license-plate",
+        "label": "license-plate",
         "bbox": [
           1,
           407,
@@ -79,7 +79,7 @@
         ]
       },
       {
-        "sinif": "license-plate",
+        "label": "license-plate",
         "bbox": [
           114,
           290,
@@ -88,7 +88,7 @@
         ]
       },
       {
-        "sinif": "license-plate",
+        "label": "license-plate",
         "bbox": [
           370,
           476,
@@ -98,15 +98,15 @@
       }
     ]
   },
-  "goruntu_05.png": {
-    "orijinal": "00d0c3e342d41462_jpg.rf.fcbd1b537468913a875dd59f735b31ed.jpg",
-    "boyut": [
+  "image_05.png": {
+    "source_file": "00d0c3e342d41462_jpg.rf.fcbd1b537468913a875dd59f735b31ed.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "license-plate",
+        "label": "license-plate",
         "bbox": [
           86,
           449,
@@ -116,15 +116,15 @@
       }
     ]
   },
-  "goruntu_06.png": {
-    "orijinal": "10_People_Marching_People_Marching_2_256_jpg.rf.e751853472f21875fcc1be04ebad9573.jpg",
-    "boyut": [
+  "image_06.png": {
+    "source_file": "10_People_Marching_People_Marching_2_256_jpg.rf.e751853472f21875fcc1be04ebad9573.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           0,
           313,
@@ -133,7 +133,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           88,
           256,
@@ -142,7 +142,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           108,
           208,
@@ -151,7 +151,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           204,
           262,
@@ -160,7 +160,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           280,
           258,
@@ -169,7 +169,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           358,
           293,
@@ -178,7 +178,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           444,
           167,
@@ -187,7 +187,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           508,
           172,
@@ -196,7 +196,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           598,
           184,
@@ -206,15 +206,15 @@
       }
     ]
   },
-  "goruntu_07.png": {
-    "orijinal": "10_People_Marching_People_Marching_2_34_jpg.rf.76c583541d5f00c9633c0cb666f30ca7.jpg",
-    "boyut": [
+  "image_07.png": {
+    "source_file": "10_People_Marching_People_Marching_2_34_jpg.rf.76c583541d5f00c9633c0cb666f30ca7.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           52,
           610,
@@ -223,7 +223,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           63,
           568,
@@ -232,7 +232,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           24,
           572,
@@ -241,7 +241,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           109,
           574,
@@ -250,7 +250,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           110,
           625,
@@ -259,7 +259,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           45,
           506,
@@ -268,7 +268,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           104,
           530,
@@ -277,7 +277,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           137,
           558,
@@ -286,7 +286,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           143,
           566,
@@ -295,7 +295,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           152,
           533,
@@ -304,7 +304,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           163,
           560,
@@ -313,7 +313,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           141,
           606,
@@ -322,7 +322,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           190,
           596,
@@ -331,7 +331,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           252,
           598,
@@ -340,7 +340,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           328,
           590,
@@ -349,7 +349,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           250,
           548,
@@ -358,7 +358,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           214,
           534,
@@ -367,7 +367,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           232,
           533,
@@ -376,7 +376,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           190,
           521,
@@ -385,7 +385,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           206,
           541,
@@ -394,7 +394,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           238,
           560,
@@ -403,7 +403,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           279,
           572,
@@ -412,7 +412,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           285,
           530,
@@ -421,7 +421,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           369,
           574,
@@ -430,7 +430,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           390,
           595,
@@ -439,7 +439,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           422,
           592,
@@ -448,7 +448,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           328,
           487,
@@ -457,7 +457,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           318,
           483,
@@ -466,7 +466,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           376,
           518,
@@ -475,7 +475,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           390,
           520,
@@ -484,7 +484,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           154,
           471,
@@ -493,7 +493,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           121,
           470,
@@ -502,7 +502,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           118,
           482,
@@ -511,7 +511,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           78,
           504,
@@ -520,7 +520,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           155,
           486,
@@ -529,7 +529,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           187,
           490,
@@ -538,7 +538,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           213,
           508,
@@ -547,7 +547,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           276,
           492,
@@ -556,7 +556,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           185,
           476,
@@ -565,7 +565,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           214,
           482,
@@ -574,7 +574,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           266,
           459,
@@ -583,7 +583,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           283,
           458,
@@ -592,7 +592,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           275,
           442,
@@ -601,7 +601,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           262,
           446,
@@ -610,7 +610,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           286,
           484,
@@ -619,7 +619,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           268,
           484,
@@ -628,7 +628,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           332,
           498,
@@ -637,7 +637,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           308,
           438,
@@ -646,7 +646,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           286,
           441,
@@ -655,7 +655,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           228,
           471,
@@ -664,7 +664,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           238,
           466,
@@ -673,7 +673,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           260,
           497,
@@ -682,7 +682,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           418,
           596,
@@ -691,7 +691,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           448,
           586,
@@ -700,7 +700,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           476,
           620,
@@ -709,7 +709,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           538,
           602,
@@ -718,7 +718,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           524,
           558,
@@ -727,7 +727,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           506,
           533,
@@ -736,7 +736,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           383,
           556,
@@ -745,7 +745,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           416,
           510,
@@ -754,7 +754,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           368,
           489,
@@ -763,7 +763,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           416,
           444,
@@ -772,7 +772,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           411,
           478,
@@ -781,7 +781,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           458,
           504,
@@ -790,7 +790,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           458,
           482,
@@ -799,7 +799,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           478,
           492,
@@ -808,7 +808,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           436,
           474,
@@ -817,7 +817,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           433,
           486,
@@ -826,7 +826,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           466,
           461,
@@ -835,7 +835,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           501,
           474,
@@ -844,7 +844,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           507,
           488,
@@ -853,7 +853,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           515,
           490,
@@ -862,7 +862,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           525,
           487,
@@ -871,7 +871,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           520,
           472,
@@ -880,7 +880,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           570,
           458,
@@ -889,7 +889,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           579,
           473,
@@ -898,7 +898,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           563,
           521,
@@ -907,7 +907,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           620,
           522,
@@ -916,7 +916,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           468,
           428,
@@ -925,7 +925,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           492,
           460,
@@ -934,7 +934,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           504,
           432,
@@ -943,7 +943,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           546,
           434,
@@ -952,7 +952,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           571,
           437,
@@ -961,7 +961,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           515,
           412,
@@ -970,7 +970,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           518,
           432,
@@ -979,7 +979,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           532,
           427,
@@ -988,7 +988,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           583,
           432,
@@ -997,7 +997,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           471,
           418,
@@ -1006,7 +1006,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           20,
           518,
@@ -1015,7 +1015,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           50,
           498,
@@ -1024,7 +1024,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           142,
           498,
@@ -1033,7 +1033,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           154,
           500,
@@ -1042,7 +1042,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           142,
           458,
@@ -1051,7 +1051,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           176,
           452,
@@ -1060,7 +1060,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           137,
           448,
@@ -1069,7 +1069,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           121,
           446,
@@ -1078,7 +1078,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           129,
           461,
@@ -1087,7 +1087,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           63,
           469,
@@ -1096,7 +1096,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           76,
           478,
@@ -1105,7 +1105,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           48,
           474,
@@ -1114,7 +1114,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           42,
           472,
@@ -1123,7 +1123,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           58,
           516,
@@ -1132,7 +1132,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           128,
           486,
@@ -1141,7 +1141,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           99,
           466,
@@ -1150,7 +1150,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           159,
           470,
@@ -1159,7 +1159,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           393,
           507,
@@ -1168,7 +1168,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           353,
           474,
@@ -1177,7 +1177,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           400,
           488,
@@ -1186,7 +1186,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           388,
           491,
@@ -1195,7 +1195,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           362,
           514,
@@ -1204,7 +1204,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           322,
           423,
@@ -1213,7 +1213,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           391,
           424,
@@ -1222,7 +1222,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           426,
           407,
@@ -1231,7 +1231,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           413,
           421,
@@ -1240,7 +1240,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           422,
           436,
@@ -1249,7 +1249,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           399,
           408,
@@ -1258,7 +1258,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           492,
           394,
@@ -1267,7 +1267,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           572,
           409,
@@ -1276,7 +1276,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           528,
           403,
@@ -1285,7 +1285,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           567,
           376,
@@ -1294,7 +1294,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           540,
           390,
@@ -1303,7 +1303,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           92,
           494,
@@ -1312,7 +1312,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           242,
           447,
@@ -1321,7 +1321,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           256,
           457,
@@ -1330,7 +1330,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           235,
           483,
@@ -1339,7 +1339,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           290,
           493,
@@ -1348,7 +1348,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           288,
           474,
@@ -1357,7 +1357,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           274,
           486,
@@ -1366,7 +1366,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           272,
           524,
@@ -1375,7 +1375,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           318,
           518,
@@ -1384,7 +1384,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           323,
           576,
@@ -1393,7 +1393,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           344,
           582,
@@ -1402,7 +1402,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           412,
           466,
@@ -1411,7 +1411,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           450,
           482,
@@ -1420,7 +1420,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           468,
           477,
@@ -1429,7 +1429,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           512,
           507,
@@ -1438,7 +1438,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           438,
           570,
@@ -1447,7 +1447,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           488,
           488,
@@ -1456,7 +1456,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           620,
           600,
@@ -1465,7 +1465,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           624,
           542,
@@ -1474,7 +1474,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           628,
           530,
@@ -1483,7 +1483,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           613,
           492,
@@ -1492,7 +1492,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           536,
           506,
@@ -1501,7 +1501,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           280,
           506,
@@ -1510,7 +1510,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           220,
           443,
@@ -1519,7 +1519,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           198,
           451,
@@ -1528,7 +1528,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           161,
           494,
@@ -1538,15 +1538,15 @@
       }
     ]
   },
-  "goruntu_08.png": {
-    "orijinal": "10_People_Marching_People_Marching_2_433_jpg.rf.17ceeed16b2169d77956d8d25dffc866.jpg",
-    "boyut": [
+  "image_08.png": {
+    "source_file": "10_People_Marching_People_Marching_2_433_jpg.rf.17ceeed16b2169d77956d8d25dffc866.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           384,
           168,
@@ -1555,7 +1555,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           153,
           186,
@@ -1564,7 +1564,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           220,
           108,
@@ -1573,7 +1573,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           311,
           115,
@@ -1583,15 +1583,15 @@
       }
     ]
   },
-  "goruntu_09.png": {
-    "orijinal": "11_Meeting_Meeting_11_Meeting_Meeting_11_295_jpg.rf.f98ff82af581231fe6d23e27f59d9249.jpg",
-    "boyut": [
+  "image_09.png": {
+    "source_file": "11_Meeting_Meeting_11_Meeting_Meeting_11_295_jpg.rf.f98ff82af581231fe6d23e27f59d9249.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           318,
           196,
@@ -1600,7 +1600,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           353,
           182,
@@ -1609,7 +1609,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           228,
           310,
@@ -1618,7 +1618,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           258,
           260,
@@ -1627,7 +1627,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           319,
           277,
@@ -1636,7 +1636,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           195,
           243,
@@ -1645,7 +1645,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           64,
           260,
@@ -1654,7 +1654,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           126,
           249,
@@ -1663,7 +1663,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           132,
           268,
@@ -1672,7 +1672,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           534,
           312,
@@ -1681,7 +1681,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           478,
           283,
@@ -1690,7 +1690,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           523,
           387,
@@ -1699,7 +1699,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           583,
           276,
@@ -1708,7 +1708,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           92,
           458,
@@ -1718,15 +1718,15 @@
       }
     ]
   },
-  "goruntu_10.png": {
-    "orijinal": "11_Meeting_Meeting_11_Meeting_Meeting_11_574_jpg.rf.57fa518de4ffae20bc51950e1d68ed3d.jpg",
-    "boyut": [
+  "image_10.png": {
+    "source_file": "11_Meeting_Meeting_11_Meeting_Meeting_11_574_jpg.rf.57fa518de4ffae20bc51950e1d68ed3d.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           575,
           172,
@@ -1735,7 +1735,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           579,
           194,
@@ -1744,7 +1744,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           583,
           179,
@@ -1753,7 +1753,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           578,
           184,
@@ -1762,7 +1762,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           591,
           205,
@@ -1771,7 +1771,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           597,
           225,
@@ -1780,7 +1780,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           598,
           211,
@@ -1789,7 +1789,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           540,
           213,
@@ -1798,7 +1798,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           545,
           189,
@@ -1807,7 +1807,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           548,
           178,
@@ -1816,7 +1816,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           512,
           167,
@@ -1825,7 +1825,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           515,
           183,
@@ -1834,7 +1834,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           521,
           176,
@@ -1843,7 +1843,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           496,
           173,
@@ -1852,7 +1852,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           482,
           182,
@@ -1861,7 +1861,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           501,
           208,
@@ -1870,7 +1870,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           330,
           182,
@@ -1879,7 +1879,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           370,
           204,
@@ -1888,7 +1888,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           392,
           194,
@@ -1897,7 +1897,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           422,
           180,
@@ -1906,7 +1906,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           333,
           215,
@@ -1915,7 +1915,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           344,
           206,
@@ -1924,7 +1924,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           284,
           192,
@@ -1933,7 +1933,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           272,
           190,
@@ -1942,7 +1942,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           301,
           228,
@@ -1951,7 +1951,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           293,
           216,
@@ -1960,7 +1960,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           308,
           196,
@@ -1969,7 +1969,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           321,
           182,
@@ -1978,7 +1978,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           318,
           208,
@@ -1987,7 +1987,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           220,
           207,
@@ -1996,7 +1996,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           223,
           228,
@@ -2005,7 +2005,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           248,
           224,
@@ -2014,7 +2014,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           257,
           212,
@@ -2023,7 +2023,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           249,
           243,
@@ -2032,7 +2032,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           218,
           266,
@@ -2041,7 +2041,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           190,
           228,
@@ -2050,7 +2050,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           164,
           263,
@@ -2059,7 +2059,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           80,
           47,
@@ -2068,7 +2068,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           190,
           118,
@@ -2077,7 +2077,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           236,
           134,
@@ -2086,7 +2086,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           124,
           257,
@@ -2095,7 +2095,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           74,
           260,
@@ -2104,7 +2104,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           31,
           294,
@@ -2113,7 +2113,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           500,
           233,
@@ -2122,7 +2122,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           489,
           224,
@@ -2131,7 +2131,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           491,
           182,
@@ -2140,7 +2140,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           552,
           172,
@@ -2149,7 +2149,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           606,
           255,
@@ -2158,7 +2158,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           598,
           294,
@@ -2167,7 +2167,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           532,
           262,
@@ -2176,7 +2176,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           454,
           210,
@@ -2185,7 +2185,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           470,
           193,
@@ -2194,7 +2194,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           460,
           202,
@@ -2203,7 +2203,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           460,
           255,
@@ -2212,7 +2212,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           446,
           283,
@@ -2221,7 +2221,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           430,
           230,
@@ -2230,7 +2230,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           442,
           220,
@@ -2239,7 +2239,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           399,
           252,
@@ -2248,7 +2248,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           442,
           170,
@@ -2257,7 +2257,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           433,
           171,
@@ -2266,7 +2266,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           440,
           160,
@@ -2275,7 +2275,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           418,
           172,
@@ -2284,7 +2284,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           396,
           166,
@@ -2293,7 +2293,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           402,
           170,
@@ -2302,7 +2302,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           411,
           183,
@@ -2311,7 +2311,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           383,
           176,
@@ -2320,7 +2320,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           378,
           168,
@@ -2329,7 +2329,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           366,
           171,
@@ -2338,7 +2338,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           354,
           176,
@@ -2347,7 +2347,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           356,
           188,
@@ -2356,7 +2356,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           348,
           176,
@@ -2365,7 +2365,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           341,
           197,
@@ -2374,7 +2374,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           415,
           165,
@@ -2384,15 +2384,15 @@
       }
     ]
   },
-  "goruntu_11.png": {
-    "orijinal": "11_Meeting_Meeting_11_Meeting_Meeting_11_633_jpg.rf.f2dcfcc3b2e88f393b2f9ed51c0b2ff6.jpg",
-    "boyut": [
+  "image_11.png": {
+    "source_file": "11_Meeting_Meeting_11_Meeting_Meeting_11_633_jpg.rf.f2dcfcc3b2e88f393b2f9ed51c0b2ff6.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           290,
           180,
@@ -2401,7 +2401,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           442,
           282,
@@ -2410,7 +2410,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           111,
           370,
@@ -2420,15 +2420,15 @@
       }
     ]
   },
-  "goruntu_12.png": {
-    "orijinal": "11_Meeting_Meeting_11_Meeting_Meeting_11_71_jpg.rf.9c765e66d67fe863c7ff31d2292974f4.jpg",
-    "boyut": [
+  "image_12.png": {
+    "source_file": "11_Meeting_Meeting_11_Meeting_Meeting_11_71_jpg.rf.9c765e66d67fe863c7ff31d2292974f4.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           284,
           102,
@@ -2437,7 +2437,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           218,
           105,
@@ -2446,7 +2446,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           190,
           124,
@@ -2455,7 +2455,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           378,
           106,
@@ -2464,7 +2464,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           462,
           114,
@@ -2473,7 +2473,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           488,
           122,
@@ -2482,7 +2482,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           483,
           156,
@@ -2491,7 +2491,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           524,
           241,
@@ -2500,7 +2500,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           12,
           42,
@@ -2509,7 +2509,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           144,
           153,
@@ -2518,7 +2518,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           47,
           201,
@@ -2528,15 +2528,15 @@
       }
     ]
   },
-  "goruntu_13.png": {
-    "orijinal": "12_Group_Group_12_Group_Group_12_578_jpg.rf.d864c137269572eeaae5774d7fd89ef9.jpg",
-    "boyut": [
+  "image_13.png": {
+    "source_file": "12_Group_Group_12_Group_Group_12_578_jpg.rf.d864c137269572eeaae5774d7fd89ef9.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           328,
           208,
@@ -2545,7 +2545,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           466,
           310,
@@ -2554,7 +2554,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           188,
           214,
@@ -2564,15 +2564,15 @@
       }
     ]
   },
-  "goruntu_14.png": {
-    "orijinal": "12_Group_Group_12_Group_Group_12_935_jpg.rf.958d882ba08121fd08bbfeb65ad5fe1d.jpg",
-    "boyut": [
+  "image_14.png": {
+    "source_file": "12_Group_Group_12_Group_Group_12_935_jpg.rf.958d882ba08121fd08bbfeb65ad5fe1d.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           90,
           73,
@@ -2581,7 +2581,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           131,
           83,
@@ -2590,7 +2590,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           136,
           56,
@@ -2599,7 +2599,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           58,
           76,
@@ -2608,7 +2608,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           20,
           79,
@@ -2617,7 +2617,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           12,
           97,
@@ -2626,7 +2626,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           5,
           144,
@@ -2635,7 +2635,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           33,
           174,
@@ -2644,7 +2644,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           39,
           140,
@@ -2653,7 +2653,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           76,
           140,
@@ -2662,7 +2662,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           70,
           166,
@@ -2671,7 +2671,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           114,
           160,
@@ -2680,7 +2680,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           108,
           168,
@@ -2689,7 +2689,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           138,
           144,
@@ -2698,7 +2698,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           146,
           178,
@@ -2707,7 +2707,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           188,
           140,
@@ -2716,7 +2716,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           154,
           122,
@@ -2725,7 +2725,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           166,
           100,
@@ -2734,7 +2734,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           190,
           118,
@@ -2743,7 +2743,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           223,
           134,
@@ -2752,7 +2752,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           228,
           104,
@@ -2761,7 +2761,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           230,
           82,
@@ -2770,7 +2770,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           205,
           54,
@@ -2779,7 +2779,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           248,
           52,
@@ -2788,7 +2788,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           251,
           18,
@@ -2797,7 +2797,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           212,
           23,
@@ -2806,7 +2806,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           228,
           2,
@@ -2815,7 +2815,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           178,
           28,
@@ -2824,7 +2824,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           184,
           0,
@@ -2833,7 +2833,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           134,
           2,
@@ -2842,7 +2842,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           118,
           0,
@@ -2851,7 +2851,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           84,
           0,
@@ -2860,7 +2860,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           108,
           22,
@@ -2869,7 +2869,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           78,
           12,
@@ -2878,7 +2878,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           35,
           30,
@@ -2887,7 +2887,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           1,
           44,
@@ -2896,7 +2896,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           0,
           26,
@@ -2905,7 +2905,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           6,
           2,
@@ -2914,7 +2914,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           39,
           0,
@@ -2923,7 +2923,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           188,
           173,
@@ -2932,7 +2932,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           222,
           176,
@@ -2941,7 +2941,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           258,
           150,
@@ -2950,7 +2950,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           242,
           185,
@@ -2959,7 +2959,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           255,
           179,
@@ -2968,7 +2968,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           164,
           232,
@@ -2977,7 +2977,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           85,
           107,
@@ -2986,7 +2986,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           22,
           197,
@@ -2995,7 +2995,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           8,
           206,
@@ -3004,7 +3004,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           448,
           28,
@@ -3013,7 +3013,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           493,
           28,
@@ -3022,7 +3022,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           515,
           64,
@@ -3031,7 +3031,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           502,
           4,
@@ -3040,7 +3040,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           464,
           4,
@@ -3049,7 +3049,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           426,
           4,
@@ -3058,7 +3058,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           391,
           4,
@@ -3067,7 +3067,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           317,
           3,
@@ -3076,7 +3076,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           284,
           4,
@@ -3085,7 +3085,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           276,
           54,
@@ -3094,7 +3094,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           287,
           52,
@@ -3103,7 +3103,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           314,
           59,
@@ -3112,7 +3112,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           346,
           64,
@@ -3121,7 +3121,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           384,
           54,
@@ -3130,7 +3130,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           416,
           54,
@@ -3139,7 +3139,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           514,
           82,
@@ -3148,7 +3148,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           482,
           118,
@@ -3157,7 +3157,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           450,
           118,
@@ -3166,7 +3166,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           409,
           102,
@@ -3175,7 +3175,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           417,
           82,
@@ -3184,7 +3184,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           436,
           136,
@@ -3193,7 +3193,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           406,
           146,
@@ -3202,7 +3202,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           372,
           124,
@@ -3211,7 +3211,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           371,
           143,
@@ -3220,7 +3220,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           332,
           152,
@@ -3229,7 +3229,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           334,
           114,
@@ -3238,7 +3238,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           343,
           84,
@@ -3247,7 +3247,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           304,
           86,
@@ -3256,7 +3256,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           302,
           105,
@@ -3265,7 +3265,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           267,
           105,
@@ -3274,7 +3274,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           264,
           86,
@@ -3283,7 +3283,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           294,
           142,
@@ -3292,7 +3292,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           288,
           170,
@@ -3301,7 +3301,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           322,
           166,
@@ -3310,7 +3310,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           357,
           200,
@@ -3319,7 +3319,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           387,
           197,
@@ -3328,7 +3328,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           472,
           160,
@@ -3337,7 +3337,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           512,
           161,
@@ -3346,7 +3346,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           430,
           170,
@@ -3355,7 +3355,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           398,
           174,
@@ -3364,7 +3364,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           357,
           182,
@@ -3373,7 +3373,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           430,
           197,
@@ -3382,7 +3382,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           460,
           210,
@@ -3391,7 +3391,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           463,
           232,
@@ -3400,7 +3400,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           500,
           210,
@@ -3409,7 +3409,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           628,
           76,
@@ -3418,7 +3418,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           634,
           44,
@@ -3427,7 +3427,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           635,
           1,
@@ -3436,7 +3436,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           604,
           26,
@@ -3445,7 +3445,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           570,
           26,
@@ -3454,7 +3454,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           580,
           0,
@@ -3463,7 +3463,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           538,
           1,
@@ -3472,7 +3472,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           534,
           20,
@@ -3481,7 +3481,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           565,
           54,
@@ -3490,7 +3490,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           556,
           80,
@@ -3499,7 +3499,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           596,
           85,
@@ -3508,7 +3508,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           598,
           61,
@@ -3517,7 +3517,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           590,
           102,
@@ -3526,7 +3526,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           550,
           106,
@@ -3535,7 +3535,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           586,
           135,
@@ -3544,7 +3544,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           613,
           136,
@@ -3553,7 +3553,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           578,
           200,
@@ -3562,7 +3562,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           529,
           200,
@@ -3571,7 +3571,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           618,
           180,
@@ -3580,7 +3580,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           618,
           224,
@@ -3589,7 +3589,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           610,
           204,
@@ -3598,7 +3598,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           578,
           220,
@@ -3607,7 +3607,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           26,
           246,
@@ -3616,7 +3616,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           49,
           266,
@@ -3625,7 +3625,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           18,
           266,
@@ -3634,7 +3634,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           85,
           252,
@@ -3643,7 +3643,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           128,
           262,
@@ -3652,7 +3652,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           112,
           286,
@@ -3661,7 +3661,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           148,
           289,
@@ -3670,7 +3670,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           140,
           314,
@@ -3679,7 +3679,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           96,
           320,
@@ -3688,7 +3688,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           73,
           288,
@@ -3697,7 +3697,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           44,
           288,
@@ -3706,7 +3706,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           62,
           321,
@@ -3715,7 +3715,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           92,
           352,
@@ -3724,7 +3724,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           23,
           316,
@@ -3733,7 +3733,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           24,
           356,
@@ -3742,7 +3742,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           27,
           383,
@@ -3751,7 +3751,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           13,
           412,
@@ -3760,7 +3760,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           49,
           448,
@@ -3769,7 +3769,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           72,
           440,
@@ -3778,7 +3778,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           105,
           486,
@@ -3787,7 +3787,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           71,
           485,
@@ -3796,7 +3796,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           30,
           478,
@@ -3805,7 +3805,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           12,
           511,
@@ -3814,7 +3814,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           54,
           519,
@@ -3823,7 +3823,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           95,
           512,
@@ -3832,7 +3832,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           138,
           477,
@@ -3841,7 +3841,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           146,
           447,
@@ -3850,7 +3850,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           151,
           409,
@@ -3859,7 +3859,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           164,
           372,
@@ -3868,7 +3868,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           176,
           352,
@@ -3877,7 +3877,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           190,
           257,
@@ -3886,7 +3886,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           222,
           252,
@@ -3895,7 +3895,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           270,
           264,
@@ -3904,7 +3904,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           307,
           266,
@@ -3913,7 +3913,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           348,
           258,
@@ -3922,7 +3922,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           384,
           259,
@@ -3931,7 +3931,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           409,
           282,
@@ -3940,7 +3940,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           373,
           289,
@@ -3949,7 +3949,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           338,
           289,
@@ -3958,7 +3958,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           298,
           294,
@@ -3967,7 +3967,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           264,
           301,
@@ -3976,7 +3976,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           300,
           312,
@@ -3985,7 +3985,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           334,
           320,
@@ -3994,7 +3994,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           372,
           316,
@@ -4003,7 +4003,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           394,
           344,
@@ -4012,7 +4012,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           390,
           386,
@@ -4021,7 +4021,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           358,
           356,
@@ -4030,7 +4030,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           326,
           353,
@@ -4039,7 +4039,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           351,
           384,
@@ -4048,7 +4048,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           383,
           414,
@@ -4057,7 +4057,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           185,
           294,
@@ -4066,7 +4066,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           224,
           294,
@@ -4075,7 +4075,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           222,
           316,
@@ -4084,7 +4084,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           256,
           316,
@@ -4093,7 +4093,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           249,
           346,
@@ -4102,7 +4102,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           238,
           376,
@@ -4111,7 +4111,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           278,
           369,
@@ -4120,7 +4120,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           292,
           348,
@@ -4129,7 +4129,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           322,
           388,
@@ -4138,7 +4138,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           319,
           412,
@@ -4147,7 +4147,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           352,
           418,
@@ -4156,7 +4156,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           384,
           448,
@@ -4165,7 +4165,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           339,
           442,
@@ -4174,7 +4174,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           312,
           449,
@@ -4183,7 +4183,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           272,
           444,
@@ -4192,7 +4192,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           270,
           418,
@@ -4201,7 +4201,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           226,
           438,
@@ -4210,7 +4210,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           289,
           482,
@@ -4219,7 +4219,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           332,
           477,
@@ -4228,7 +4228,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           375,
           480,
@@ -4237,7 +4237,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           258,
           478,
@@ -4246,7 +4246,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           184,
           447,
@@ -4255,7 +4255,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           198,
           412,
@@ -4264,7 +4264,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           200,
           387,
@@ -4273,7 +4273,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           215,
           347,
@@ -4282,7 +4282,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           138,
           346,
@@ -4291,7 +4291,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           114,
           398,
@@ -4300,7 +4300,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           136,
           514,
@@ -4309,7 +4309,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           174,
           510,
@@ -4318,7 +4318,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           202,
           488,
@@ -4327,7 +4327,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           212,
           508,
@@ -4336,7 +4336,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           219,
           502,
@@ -4345,7 +4345,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           252,
           505,
@@ -4354,7 +4354,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           290,
           510,
@@ -4363,7 +4363,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           331,
           514,
@@ -4372,7 +4372,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           368,
           512,
@@ -4381,7 +4381,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           362,
           551,
@@ -4390,7 +4390,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           326,
           554,
@@ -4399,7 +4399,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           204,
           541,
@@ -4408,7 +4408,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           172,
           544,
@@ -4417,7 +4417,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           127,
           546,
@@ -4426,7 +4426,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           156,
           572,
@@ -4435,7 +4435,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           203,
           562,
@@ -4444,7 +4444,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           238,
           556,
@@ -4453,7 +4453,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           271,
           538,
@@ -4462,7 +4462,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           320,
           569,
@@ -4471,7 +4471,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           356,
           582,
@@ -4480,7 +4480,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           394,
           552,
@@ -4489,7 +4489,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           48,
           545,
@@ -4498,7 +4498,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           90,
           542,
@@ -4507,7 +4507,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           121,
           580,
@@ -4516,7 +4516,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           108,
           604,
@@ -4525,7 +4525,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           76,
           572,
@@ -4534,7 +4534,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           39,
           576,
@@ -4543,7 +4543,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           151,
           602,
@@ -4552,7 +4552,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           234,
           596,
@@ -4561,7 +4561,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           242,
           580,
@@ -4570,7 +4570,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           276,
           588,
@@ -4579,7 +4579,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           346,
           609,
@@ -4588,7 +4588,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           395,
           580,
@@ -4597,7 +4597,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           391,
           602,
@@ -4606,7 +4606,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           71,
           614,
@@ -4615,7 +4615,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           33,
           616,
@@ -4624,7 +4624,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           16,
           548,
@@ -4633,7 +4633,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           178,
           315,
@@ -4642,7 +4642,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           600,
           320,
@@ -4651,7 +4651,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           588,
           341,
@@ -4660,7 +4660,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           561,
           328,
@@ -4669,7 +4669,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           556,
           290,
@@ -4678,7 +4678,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           564,
           264,
@@ -4687,7 +4687,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           522,
           287,
@@ -4696,7 +4696,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           518,
           318,
@@ -4705,7 +4705,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           486,
           318,
@@ -4714,7 +4714,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           483,
           292,
@@ -4723,7 +4723,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           489,
           262,
@@ -4732,7 +4732,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           524,
           259,
@@ -4741,7 +4741,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           496,
           242,
@@ -4750,7 +4750,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           443,
           258,
@@ -4759,7 +4759,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           448,
           317,
@@ -4768,7 +4768,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           475,
           342,
@@ -4777,7 +4777,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           520,
           348,
@@ -4786,7 +4786,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           546,
           386,
@@ -4795,7 +4795,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           589,
           382,
@@ -4804,7 +4804,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           631,
           353,
@@ -4813,7 +4813,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           628,
           418,
@@ -4822,7 +4822,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           634,
           299,
@@ -4831,7 +4831,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           608,
           264,
@@ -4840,7 +4840,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           594,
           288,
@@ -4849,7 +4849,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           543,
           419,
@@ -4858,7 +4858,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           584,
           426,
@@ -4867,7 +4867,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           610,
           448,
@@ -4876,7 +4876,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           609,
           474,
@@ -4885,7 +4885,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           570,
           481,
@@ -4894,7 +4894,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           574,
           452,
@@ -4903,7 +4903,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           538,
           442,
@@ -4912,7 +4912,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           506,
           413,
@@ -4921,7 +4921,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           510,
           388,
@@ -4930,7 +4930,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           476,
           379,
@@ -4939,7 +4939,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           462,
           412,
@@ -4948,7 +4948,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           430,
           413,
@@ -4957,7 +4957,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           430,
           389,
@@ -4966,7 +4966,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           438,
           353,
@@ -4975,7 +4975,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           453,
           462,
@@ -4984,7 +4984,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           466,
           450,
@@ -4993,7 +4993,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           495,
           446,
@@ -5002,7 +5002,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           423,
           444,
@@ -5011,7 +5011,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           451,
           504,
@@ -5020,7 +5020,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           488,
           482,
@@ -5029,7 +5029,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           528,
           480,
@@ -5038,7 +5038,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           564,
           505,
@@ -5047,7 +5047,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           601,
           516,
@@ -5056,7 +5056,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           594,
           557,
@@ -5065,7 +5065,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           558,
           550,
@@ -5074,7 +5074,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           559,
           576,
@@ -5083,7 +5083,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           519,
           552,
@@ -5092,7 +5092,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           527,
           504,
@@ -5101,7 +5101,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           488,
           510,
@@ -5110,7 +5110,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           481,
           552,
@@ -5119,7 +5119,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           434,
           536,
@@ -5128,7 +5128,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           476,
           580,
@@ -5137,7 +5137,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           504,
           603,
@@ -5146,7 +5146,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           518,
           586,
@@ -5155,7 +5155,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           554,
           604,
@@ -5164,7 +5164,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           469,
           602,
@@ -5173,7 +5173,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           434,
           588,
@@ -5182,7 +5182,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           428,
           608,
@@ -5191,7 +5191,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           592,
           623,
@@ -5200,7 +5200,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           625,
           618,
@@ -5209,7 +5209,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           412,
           492,
@@ -5218,7 +5218,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           404,
           506,
@@ -5227,7 +5227,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           347,
           234,
@@ -5236,7 +5236,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           384,
           236,
@@ -5245,7 +5245,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           306,
           235,
@@ -5254,7 +5254,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           202,
           228,
@@ -5263,7 +5263,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           416,
           324,
@@ -5272,7 +5272,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           630,
           112,
@@ -5281,7 +5281,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           0,
           444,
@@ -5290,7 +5290,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           192,
           85,
@@ -5299,7 +5299,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           380,
           84,
@@ -5308,7 +5308,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           316,
           598,
@@ -5317,7 +5317,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           189,
           600,
@@ -5326,7 +5326,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           0,
           577,
@@ -5335,7 +5335,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           0,
           606,
@@ -5344,7 +5344,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           0,
           169,
@@ -5354,15 +5354,15 @@
       }
     ]
   },
-  "goruntu_15.png": {
-    "orijinal": "12_Group_Team_Organized_Group_12_Group_Team_Organized_Group_12_67_jpg.rf.b44edff9f9edf3dcd1fa76fa374223d2.jpg",
-    "boyut": [
+  "image_15.png": {
+    "source_file": "12_Group_Team_Organized_Group_12_Group_Team_Organized_Group_12_67_jpg.rf.b44edff9f9edf3dcd1fa76fa374223d2.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           190,
           24,
@@ -5371,7 +5371,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           385,
           162,
@@ -5381,15 +5381,15 @@
       }
     ]
   },
-  "goruntu_16.png": {
-    "orijinal": "23_Shoppers_Shoppers_23_328_jpg.rf.36dc185f273f1d143ec4d396dd89572a.jpg",
-    "boyut": [
+  "image_16.png": {
+    "source_file": "23_Shoppers_Shoppers_23_328_jpg.rf.36dc185f273f1d143ec4d396dd89572a.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           342,
           180,
@@ -5398,7 +5398,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           360,
           172,
@@ -5407,7 +5407,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           388,
           172,
@@ -5416,7 +5416,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           197,
           196,
@@ -5425,7 +5425,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           298,
           191,
@@ -5434,7 +5434,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           208,
           158,
@@ -5443,7 +5443,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           200,
           161,
@@ -5452,7 +5452,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           81,
           316,
@@ -5462,15 +5462,15 @@
       }
     ]
   },
-  "goruntu_17.png": {
-    "orijinal": "38_Tennis_Tennis_38_758_jpg.rf.4e27d12d65c058e944be7acadbb9126e.jpg",
-    "boyut": [
+  "image_17.png": {
+    "source_file": "38_Tennis_Tennis_38_758_jpg.rf.4e27d12d65c058e944be7acadbb9126e.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           27,
           202,
@@ -5479,7 +5479,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           365,
           143,
@@ -5489,15 +5489,15 @@
       }
     ]
   },
-  "goruntu_18.png": {
-    "orijinal": "55_Sports_Coach_Trainer_sportcoaching_55_183_jpg.rf.919cf43f0b4baef70f10bb7231f82ca0.jpg",
-    "boyut": [
+  "image_18.png": {
+    "source_file": "55_Sports_Coach_Trainer_sportcoaching_55_183_jpg.rf.919cf43f0b4baef70f10bb7231f82ca0.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           238,
           80,
@@ -5507,15 +5507,15 @@
       }
     ]
   },
-  "goruntu_19.png": {
-    "orijinal": "55_Sports_Coach_Trainer_sportcoaching_55_208_jpg.rf.1ca96179fc5413f532ca906067651ba2.jpg",
-    "boyut": [
+  "image_19.png": {
+    "source_file": "55_Sports_Coach_Trainer_sportcoaching_55_208_jpg.rf.1ca96179fc5413f532ca906067651ba2.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           258,
           31,
@@ -5525,15 +5525,15 @@
       }
     ]
   },
-  "goruntu_20.png": {
-    "orijinal": "55_Sports_Coach_Trainer_sportcoaching_55_932_jpg.rf.95e51609ba79360824be954be8d7e04f.jpg",
-    "boyut": [
+  "image_20.png": {
+    "source_file": "55_Sports_Coach_Trainer_sportcoaching_55_932_jpg.rf.95e51609ba79360824be954be8d7e04f.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           330,
           195,
@@ -5542,7 +5542,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           240,
           66,
@@ -5552,15 +5552,15 @@
       }
     ]
   },
-  "goruntu_21.png": {
-    "orijinal": "589222_jpg.rf.2edbce209c7a897a1d36e8f60127735c.jpg",
-    "boyut": [
+  "image_21.png": {
+    "source_file": "589222_jpg.rf.2edbce209c7a897a1d36e8f60127735c.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "license-plate",
+        "label": "license-plate",
         "bbox": [
           192,
           377,
@@ -5570,15 +5570,15 @@
       }
     ]
   },
-  "goruntu_22.png": {
-    "orijinal": "9_Press_Conference_Press_Conference_9_332_jpg.rf.4c42ce0e9728d196a4cdf611dac97038.jpg",
-    "boyut": [
+  "image_22.png": {
+    "source_file": "9_Press_Conference_Press_Conference_9_332_jpg.rf.4c42ce0e9728d196a4cdf611dac97038.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           41,
           97,
@@ -5588,15 +5588,15 @@
       }
     ]
   },
-  "goruntu_23.png": {
-    "orijinal": "9_Press_Conference_Press_Conference_9_375_jpg.rf.f655d4e7f613aaab740a56b2f7332da4.jpg",
-    "boyut": [
+  "image_23.png": {
+    "source_file": "9_Press_Conference_Press_Conference_9_375_jpg.rf.f655d4e7f613aaab740a56b2f7332da4.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           80,
           125,
@@ -5605,7 +5605,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           186,
           116,
@@ -5614,7 +5614,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           341,
           120,
@@ -5623,7 +5623,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           412,
           98,
@@ -5632,7 +5632,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           526,
           122,
@@ -5642,15 +5642,15 @@
       }
     ]
   },
-  "goruntu_24.png": {
-    "orijinal": "9_Press_Conference_Press_Conference_9_397_jpg.rf.2fe7b1a1863477ce310351094b4e2464.jpg",
-    "boyut": [
+  "image_24.png": {
+    "source_file": "9_Press_Conference_Press_Conference_9_397_jpg.rf.2fe7b1a1863477ce310351094b4e2464.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           556,
           84,
@@ -5659,7 +5659,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           481,
           126,
@@ -5668,7 +5668,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           390,
           96,
@@ -5677,7 +5677,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           312,
           110,
@@ -5686,7 +5686,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           220,
           104,
@@ -5695,7 +5695,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           170,
           143,
@@ -5704,7 +5704,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           122,
           150,
@@ -5713,7 +5713,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           64,
           133,
@@ -5723,15 +5723,15 @@
       }
     ]
   },
-  "goruntu_25.png": {
-    "orijinal": "9_Press_Conference_Press_Conference_9_655_jpg.rf.4bff66143c80b266366b73633f52b1e9.jpg",
-    "boyut": [
+  "image_25.png": {
+    "source_file": "9_Press_Conference_Press_Conference_9_655_jpg.rf.4bff66143c80b266366b73633f52b1e9.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           586,
           194,
@@ -5740,7 +5740,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           542,
           209,
@@ -5749,7 +5749,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           555,
           204,
@@ -5758,7 +5758,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           522,
           189,
@@ -5767,7 +5767,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           500,
           177,
@@ -5776,7 +5776,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           480,
           204,
@@ -5785,7 +5785,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           433,
           188,
@@ -5794,7 +5794,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           380,
           186,
@@ -5803,7 +5803,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           364,
           179,
@@ -5812,7 +5812,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           411,
           198,
@@ -5821,7 +5821,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           396,
           214,
@@ -5830,7 +5830,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           338,
           178,
@@ -5839,7 +5839,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           320,
           187,
@@ -5848,7 +5848,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           306,
           210,
@@ -5857,7 +5857,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           282,
           173,
@@ -5866,7 +5866,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           290,
           172,
@@ -5875,7 +5875,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           262,
           197,
@@ -5884,7 +5884,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           219,
           191,
@@ -5893,7 +5893,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           183,
           175,
@@ -5902,7 +5902,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           170,
           180,
@@ -5911,7 +5911,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           150,
           193,
@@ -5920,7 +5920,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           202,
           202,
@@ -5929,7 +5929,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           114,
           225,
@@ -5938,7 +5938,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           94,
           177,
@@ -5947,7 +5947,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           70,
           200,
@@ -5956,7 +5956,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           34,
           172,
@@ -5965,7 +5965,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           24,
           200,
@@ -5974,7 +5974,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           0,
           192,
@@ -5983,7 +5983,7 @@
         ]
       },
       {
-        "sinif": "face",
+        "label": "face",
         "bbox": [
           541,
           190,
@@ -5993,15 +5993,15 @@
       }
     ]
   },
-  "goruntu_26.png": {
-    "orijinal": "BM351_jpg.rf.685bd076cd795e2c1703d8e76e79f4f9.jpg",
-    "boyut": [
+  "image_26.png": {
+    "source_file": "BM351_jpg.rf.685bd076cd795e2c1703d8e76e79f4f9.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "license-plate",
+        "label": "license-plate",
         "bbox": [
           306,
           374,
@@ -6011,15 +6011,15 @@
       }
     ]
   },
-  "goruntu_27.png": {
-    "orijinal": "BNO90K_jpg.rf.dd038c00b104a84b91a19c228701d733.jpg",
-    "boyut": [
+  "image_27.png": {
+    "source_file": "BNO90K_jpg.rf.dd038c00b104a84b91a19c228701d733.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "license-plate",
+        "label": "license-plate",
         "bbox": [
           415,
           340,
@@ -6029,15 +6029,15 @@
       }
     ]
   },
-  "goruntu_28.png": {
-    "orijinal": "BT63UYN_jpg.rf.ac2b90bb788e65cd308657ddf2b95440.jpg",
-    "boyut": [
+  "image_28.png": {
+    "source_file": "BT63UYN_jpg.rf.ac2b90bb788e65cd308657ddf2b95440.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "license-plate",
+        "label": "license-plate",
         "bbox": [
           320,
           434,
@@ -6047,15 +6047,15 @@
       }
     ]
   },
-  "goruntu_29.png": {
-    "orijinal": "Beijing-20license-20plate_-208-year-20wait-20for-20new-20energy_y_jpeg_jpg.rf.a17758e91d7349422d3f9e93e3c40427.jpg",
-    "boyut": [
+  "image_29.png": {
+    "source_file": "Beijing-20license-20plate_-208-year-20wait-20for-20new-20energy_y_jpeg_jpg.rf.a17758e91d7349422d3f9e93e3c40427.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "license-plate",
+        "label": "license-plate",
         "bbox": [
           364,
           462,
@@ -6065,15 +6065,15 @@
       }
     ]
   },
-  "goruntu_30.png": {
-    "orijinal": "Car-Number-Plate_jpg.rf.4bb790cc50aae2610eced36cfd4a84d3.jpg",
-    "boyut": [
+  "image_30.png": {
+    "source_file": "Car-Number-Plate_jpg.rf.4bb790cc50aae2610eced36cfd4a84d3.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "license-plate",
+        "label": "license-plate",
         "bbox": [
           252,
           438,
@@ -6083,15 +6083,15 @@
       }
     ]
   },
-  "goruntu_31.png": {
-    "orijinal": "CarLongPlate38_jpg.rf.69e33780105b76e3ef2fff3793bf2768.jpg",
-    "boyut": [
+  "image_31.png": {
+    "source_file": "CarLongPlate38_jpg.rf.69e33780105b76e3ef2fff3793bf2768.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "license-plate",
+        "label": "license-plate",
         "bbox": [
           386,
           479,
@@ -6101,15 +6101,15 @@
       }
     ]
   },
-  "goruntu_32.png": {
-    "orijinal": "CarLongPlateGen1706_jpg.rf.d85a10606a3005ad09f37dae8f3e039e.jpg",
-    "boyut": [
+  "image_32.png": {
+    "source_file": "CarLongPlateGen1706_jpg.rf.d85a10606a3005ad09f37dae8f3e039e.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "license-plate",
+        "label": "license-plate",
         "bbox": [
           356,
           424,
@@ -6119,15 +6119,15 @@
       }
     ]
   },
-  "goruntu_33.png": {
-    "orijinal": "Cars39_png_jpg.rf.0cb0ec30a4d63820f79021380e1c90c5.jpg",
-    "boyut": [
+  "image_33.png": {
+    "source_file": "Cars39_png_jpg.rf.0cb0ec30a4d63820f79021380e1c90c5.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "license-plate",
+        "label": "license-plate",
         "bbox": [
           358,
           382,
@@ -6137,15 +6137,15 @@
       }
     ]
   },
-  "goruntu_34.png": {
-    "orijinal": "brightnessngoaigiao7_jpg.rf.771b3a05b21b7a99decc54e2faddb1df.jpg",
-    "boyut": [
+  "image_34.png": {
+    "source_file": "brightnessngoaigiao7_jpg.rf.771b3a05b21b7a99decc54e2faddb1df.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "license-plate",
+        "label": "license-plate",
         "bbox": [
           533,
           331,
@@ -6154,7 +6154,7 @@
         ]
       },
       {
-        "sinif": "license-plate",
+        "label": "license-plate",
         "bbox": [
           102,
           435,
@@ -6164,15 +6164,15 @@
       }
     ]
   },
-  "goruntu_35.png": {
-    "orijinal": "pic_107_jpg.rf.0cf470264a74edaf8930d0d6e03f47d1.jpg",
-    "boyut": [
+  "image_35.png": {
+    "source_file": "pic_107_jpg.rf.0cf470264a74edaf8930d0d6e03f47d1.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "license-plate",
+        "label": "license-plate",
         "bbox": [
           65,
           300,
@@ -6181,7 +6181,7 @@
         ]
       },
       {
-        "sinif": "license-plate",
+        "label": "license-plate",
         "bbox": [
           420,
           334,
@@ -6191,15 +6191,15 @@
       }
     ]
   },
-  "goruntu_36.png": {
-    "orijinal": "xemayBigPlate1_jpg.rf.46bfd1cce12143afcdf9507d39c48478.jpg",
-    "boyut": [
+  "image_36.png": {
+    "source_file": "xemayBigPlate1_jpg.rf.46bfd1cce12143afcdf9507d39c48478.jpg",
+    "size": [
       640,
       640
     ],
-    "kutular": [
+    "boxes": [
       {
-        "sinif": "license-plate",
+        "label": "license-plate",
         "bbox": [
           224,
           303,

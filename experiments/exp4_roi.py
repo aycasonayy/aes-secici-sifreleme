@@ -8,91 +8,91 @@ import cv2
 import numpy as np
 
 
-def kutu_kirp(bbox, W, H):
+def clip_box(bbox, W, H):
     """[x, y, w, h] kutusunu sınırlara kırpar; boş kutunun boyutlarını sıfırlar."""
     if len(bbox) != 4:
         raise ValueError("Her kutu dört koordinat içermelidir: [x, y, w, h].")
-    x, y, w, h = (int(deger) for deger in bbox)
-    sol = max(0, min(W, x))
-    ust = max(0, min(H, y))
+    x, y, w, h = (int(value) for value in bbox)
+    left = max(0, min(W, x))
+    top = max(0, min(H, y))
     if w <= 0 or h <= 0:
-        return [sol, ust, 0, 0]
-    sag = max(0, min(W, x + w))
-    alt = max(0, min(H, y + h))
-    return [sol, ust, max(0, sag - sol), max(0, alt - ust)]
+        return [left, top, 0, 0]
+    right = max(0, min(W, x + w))
+    bottom = max(0, min(H, y + h))
+    return [left, top, max(0, right - left), max(0, bottom - top)]
 
 
-def kaydet(yol, goruntu):
+def save_image(path, image):
     """Görüntüyü kaydeder ve yazma hatasını bildirir."""
-    if not cv2.imwrite(str(yol), goruntu):
-        raise OSError(f"Görüntü kaydedilemedi: {yol}")
-    print(f"Kaydedildi: {yol}")
+    if not cv2.imwrite(str(path), image):
+        raise OSError(f"Görüntü kaydedilemedi: {path}")
+    print(f"Kaydedildi: {path}")
 
 
 def main():
-    ayristirici = argparse.ArgumentParser(description=__doc__)
-    ayristirici.add_argument("--mod", choices=("manuel", "etiket"), default="manuel",
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mode", choices=("manual", "labels"), default="manual",
                             help="Bölge seçim yöntemi (varsayılan: manuel).")
-    ayristirici.add_argument("--goruntu", default="images/secilen/goruntu_01.png",
+    parser.add_argument("--image", default="images/selected/image_01.png",
                             help="İşlenecek görüntünün yolu.")
-    args = ayristirici.parse_args()
-    yol = Path(args.goruntu)
-    goruntu = cv2.imread(str(yol)) if yol.is_file() else None
-    if goruntu is None:
-        raise ValueError(f"Görüntü bulunamadı veya okunamadı: {yol}")
-    H, W = goruntu.shape[:2]
-    cikti = Path("output")
-    cikti.mkdir(parents=True, exist_ok=True)
-    karartilmis = goruntu.copy()
+    args = parser.parse_args()
+    path = Path(args.image)
+    image = cv2.imread(str(path)) if path.is_file() else None
+    if image is None:
+        raise ValueError(f"Görüntü bulunamadı veya okunamadı: {path}")
+    H, W = image.shape[:2]
+    output_dir = Path("output")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    masked_image = image.copy()
 
-    if args.mod == "manuel":
+    if args.mode == "manual":
         print("Fareyle sürükleyerek bir dikdörtgen seçin.")
         print("Her seçimden sonra ENTER veya SPACE tuşuna basın.")
         print("Birden fazla bölge seçebilirsiniz; bitirmek için ESC tuşuna basın.")
         try:
-            secimler = cv2.selectROIs("Manuel bolge secimi", goruntu,
+            selections = cv2.selectROIs("Manuel bolge secimi", image,
                                      showCrosshair=True, fromCenter=False)
         finally:
             cv2.destroyAllWindows()
-        kutular = [kutu_kirp(kutu, W, H) for kutu in secimler]
-        kutular = [kutu for kutu in kutular if kutu[2] > 0 and kutu[3] > 0]
-        print(f"Seçilen geçerli bölge sayısı: {len(kutular)}")
-        for kutu in kutular:
-            print(kutu)
-            x, y, w, h = kutu
-            karartilmis[y:y + h, x:x + w] = 0
-        kaydet(cikti / "roi_manuel.png", karartilmis)
+        boxes = [clip_box(box, W, H) for box in selections]
+        boxes = [box for box in boxes if box[2] > 0 and box[3] > 0]
+        print(f"Seçilen geçerli bölge sayısı: {len(boxes)}")
+        for box in boxes:
+            print(box)
+            x, y, w, h = box
+            masked_image[y:y + h, x:x + w] = 0
+        save_image(output_dir / "roi_manual.png", masked_image)
         return
 
-    etiket_yolu = Path("images/secilen/etiketler.json")
-    with etiket_yolu.open(encoding="utf-8-sig") as dosya:
-        etiketler = json.load(dosya)
-    if yol.name not in etiketler:
-        raise ValueError(f"Etiket dosyasında bu görüntü bulunamadı: {yol.name}")
-    kayitlar = etiketler[yol.name].get("kutular", [])
-    cerceveli = goruntu.copy()
+    label_path = Path("images/selected/labels.json")
+    with label_path.open(encoding="utf-8-sig") as file:
+        labels = json.load(file)
+    if path.name not in labels:
+        raise ValueError(f"Etiket dosyasında bu görüntü bulunamadı: {path.name}")
+    records = labels[path.name].get("boxes", [])
+    outlined_image = image.copy()
     # Renkler OpenCV'nin BGR kanal sırasına göredir; her sınıfa ayrı ton atanır.
-    siniflar = sorted({kayit["sinif"] for kayit in kayitlar})
-    renkler = {}
-    for sira, sinif in enumerate(siniflar):
-        hsv = np.array([[[round(sira * 179 / max(1, len(siniflar))), 230, 255]]],
+    classes = sorted({record["label"] for record in records})
+    colors = {}
+    for index, label in enumerate(classes):
+        hsv = np.array([[[round(index * 179 / max(1, len(classes))), 230, 255]]],
                        dtype=np.uint8)
-        renkler[sinif] = tuple(int(v) for v in cv2.cvtColor(hsv, cv2.COLOR_HSV2BGR)[0, 0])
-    for kayit in kayitlar:
-        x, y, w, h = kutu_kirp(kayit["bbox"], W, H)
+        colors[label] = tuple(int(v) for v in cv2.cvtColor(hsv, cv2.COLOR_HSV2BGR)[0, 0])
+    for record in records:
+        x, y, w, h = clip_box(record["bbox"], W, H)
         if w == 0 or h == 0:
             continue
-        sinif = kayit["sinif"]
-        print(f"{sinif}: {[x, y, w, h]}")
-        cv2.rectangle(cerceveli, (x, y), (x + w - 1, y + h - 1), renkler[sinif], 2)
-        cv2.putText(cerceveli, sinif, (x, max(15, y - 6)),
-                    cv2.FONT_HERSHEY_SIMPLEX, 0.6, renkler[sinif], 2, cv2.LINE_AA)
-        karartilmis[y:y + h, x:x + w] = 0
-    kaydet(cikti / "roi_etiket.png", np.hstack((cerceveli, karartilmis)))
+        label = record["label"]
+        print(f"{label}: {[x, y, w, h]}")
+        cv2.rectangle(outlined_image, (x, y), (x + w - 1, y + h - 1), colors[label], 2)
+        cv2.putText(outlined_image, label, (x, max(15, y - 6)),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.6, colors[label], 2, cv2.LINE_AA)
+        masked_image[y:y + h, x:x + w] = 0
+    save_image(output_dir / "roi_labels.png", np.hstack((outlined_image, masked_image)))
 
 
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, KeyError, TypeError, cv2.error) as hata:
-        raise SystemExit(f"Hata: {hata}") from None
+    except (OSError, ValueError, KeyError, TypeError, cv2.error) as error:
+        raise SystemExit(f"Hata: {error}") from None
