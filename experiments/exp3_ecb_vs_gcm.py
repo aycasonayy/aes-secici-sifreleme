@@ -14,6 +14,13 @@ import numpy as np
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.console import setup_console
+
+setup_console()
+
 
 key = os.urandom(32)
 

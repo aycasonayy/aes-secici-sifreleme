@@ -1,6 +1,14 @@
 import os, json, yaml
 from PIL import Image
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.console import setup_console
+
+setup_console()
+
 SELECTED_DIR = "images/selected"
 # Ham veri setini taşıdıysanız ilki, taşımadıysanız ikincisi geçerli olur
 RAW_CANDIDATES = ["images/raw_dataset", "images"]

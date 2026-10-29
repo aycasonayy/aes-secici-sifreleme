@@ -6,6 +6,13 @@ import re
 import shutil
 import subprocess
 
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.console import setup_console
+
+setup_console()
+
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 SELECTED_DIR = ROOT_DIR / "images" / "selected"

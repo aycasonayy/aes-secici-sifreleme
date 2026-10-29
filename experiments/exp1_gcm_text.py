@@ -5,6 +5,14 @@ import os
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.console import setup_console
+
+setup_console()
+
 
 def main():
     key = AESGCM.generate_key(bit_length=256)

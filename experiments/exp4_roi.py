@@ -7,6 +7,13 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.console import setup_console
+
+setup_console()
+
 
 def clip_box(bbox, W, H):
     """[x, y, w, h] kutusunu sınırlara kırpar; boş kutunun boyutlarını sıfırlar."""

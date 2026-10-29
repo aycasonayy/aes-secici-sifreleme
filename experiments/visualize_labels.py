@@ -1,5 +1,13 @@
 import json, os, cv2
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.console import setup_console
+
+setup_console()
+
 SELECTED_DIR = "images/selected"
 labels = json.load(open(os.path.join(SELECTED_DIR, "labels.json"), encoding="utf-8"))
 os.makedirs("output/label_check", exist_ok=True)

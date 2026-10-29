@@ -12,6 +12,13 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 from exp4_roi import clip_box
 
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.console import setup_console
+
+setup_console()
+
 
 def save_and_read(path, image, parameters=None):
     """Görüntüyü belirtilen biçimde kaydeder ve diskten tekrar okur."""

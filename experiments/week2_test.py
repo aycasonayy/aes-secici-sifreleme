@@ -13,6 +13,9 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.crypto_core import decrypt_image, encrypt_image
+from src.console import setup_console
+
+setup_console()
 
 
 def status(success):

@@ -6,6 +6,14 @@ import time
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.console import setup_console
+
+setup_console()
+
 
 def derive_key(password, salt, iterations=200_000):
     """UTF-8 paroladan PBKDF2-HMAC-SHA256 ile 32 bayt anahtar türetir."""

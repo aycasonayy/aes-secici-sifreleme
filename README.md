@@ -43,6 +43,29 @@ aes-secici-sifreleme/
 
 `src/` asıl kod, `experiments/` denemeler, `images/` test görüntüleri, `output/` şifreli ve çözülmüş çıktılar, `docs/` ise notlar ve rapor taslakları için ayrılmıştır.
 
+## Çalıştırma
+
+Windows PowerShell'de proje kökünden `run.ps1` kullanın. Çalıştırıcı, proje içindeki
+`venv\Scripts\python.exe` dosyasını kullanır ve Türkçe karakterler ile ✔/✘ işaretleri
+için konsol girişini, çıktısını ve Python'u UTF-8 olarak ayarlar. Python'un çıkış
+kodunu geri döndürür; sanal ortamı ayrıca etkinleştirmeniz gerekmez.
+
+```powershell
+.\run.ps1 experiments/week2_test.py --password "Test-Parola-123"
+.\run.ps1 experiments/week2_test.py --password "Test-Parola-123" -Log
+.\run.ps1 experiments/week2_test.py | Select-String "image_35", "TEST 2"
+```
+
+`-Log`, çıktıyı ekranda gösterirken `output/logs/<script_adı>_<YYYYMMDD_HHMMSS>.log`
+dosyasına UTF-8 olarak da kaydeder; klasör yoksa oluşturulur. Bu seçenek
+çalıştırıcıya aittir, diğer argümanlar Python'a olduğu gibi iletilir.
+
+PowerShell “running scripts is disabled” hatası verirse şu komutu çalıştırın:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
 ## Kurulum
 
 Komutları proje kök dizininde çalıştırın.
