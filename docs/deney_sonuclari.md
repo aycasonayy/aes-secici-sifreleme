@@ -66,11 +66,11 @@ Bu deney, bölge koordinatlarının görüntü üzerinde kullanılabildiğini g�
 
 Görüntü PNG ve iki JPEG kalite ayarıyla kaydedilmiş, dosyalar yeniden okunarak özgün görüntüyle karşılaştırılmıştır. PNG kayıpsız sonuç vermiştir. JPEG kayıtlarında piksel kanal değerlerinde değişiklik gözlenmiştir.
 
-| Biçim | Farklı piksel kanal değeri sayısı | Toplam değer sayısına oranı (%) | Maksimum mutlak fark | Dosya boyutu (KB) |
-| --- | --- | --- | --- | --- |
-| PNG | [doldurulacak] | [doldurulacak] | [doldurulacak] | [doldurulacak] |
-| JPEG, kalite 95 | [doldurulacak] | [doldurulacak] | [doldurulacak] | [doldurulacak] |
-| JPEG, kalite 75 | [doldurulacak] | [doldurulacak] | [doldurulacak] | [doldurulacak] |
+| Biçim | Farklı piksel kanal değeri sayısı | Toplam değer sayısına oran (%) | Maksimum mutlak fark | Dosya boyutu (KB) |
+| --- | ---: | ---: | ---: | ---: |
+| PNG | 0 | 0.0000 | 0 | 646.69 |
+| JPEG, kalite 95 | 276357 | 22.4900 | 8 | 112.40 |
+| JPEG, kalite 75 | 4063 | 0.3306 | 5 | 59.63 |
 
 Sayım, her BGR kanal değerini ayrı bir değer olarak ele almaktadır; üç kanallı görüntüde toplam değer sayısı `H × W × 3` olarak hesaplanır. Farklı değer oranı doğrudan algısal kalite ölçüsü değildir. Kaynağın önceki sıkıştırma geçmişi sonuçları etkileyebileceğinden kalite ayarı ile bu oran arasında her örnekte aynı sıralama beklenmemelidir.
 
