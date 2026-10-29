@@ -62,7 +62,8 @@ def main():
           f"{'Değişti':>9} {'Dışı aynı':>10} {'Birebir':>9}  Sonuç")
     for index, (filename, entry) in enumerate(labels.items()):
         try:
-            image = cv2.imread(str(selected_dir / filename), cv2.IMREAD_UNCHANGED)
+            image_bytes = np.fromfile(str(selected_dir / filename), dtype=np.uint8)
+            image = cv2.imdecode(image_bytes, cv2.IMREAD_UNCHANGED)
             if image is None:
                 raise ValueError("Görüntü okunamadı.")
             if entry["size"] != [image.shape[1], image.shape[0]]:
