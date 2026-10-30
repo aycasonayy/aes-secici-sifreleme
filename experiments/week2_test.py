@@ -12,7 +12,7 @@ import numpy as np
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.crypto_core import decrypt_image, encrypt_image
+from src.crypto_core import decrypt_image, encrypt_image, WrongPasswordError
 from src.console import setup_console
 
 setup_console()
@@ -34,8 +34,8 @@ def check_pixels(original, encrypted, decrypted, metadata, reports):
             original[y:y+h, x:x+w], encrypted[y:y+h, x:x+w])
     return (bool(metadata["regions"]) and changed,
             np.array_equal(original[~mask], encrypted[~mask]),
-            np.array_equal(original, decrypted) and bool(reports)
-            and all(report["success"] for report in reports))
+            np.array_equal(original, decrypted) and bool(reports["regions"])
+            and reports["all_ok"])
 
 
 def main():
@@ -103,8 +103,12 @@ def main():
 
     original, encrypted, decrypted, metadata, boxes, reports = first
     wrong_password = (args.password[:-1] + ("X" if args.password[-1:] != "X" else "Y"))
-    _, wrong_reports = decrypt_image(encrypted, metadata, wrong_password)
-    results.append(bool(wrong_reports) and all(not report["success"] for report in wrong_reports))
+    try:
+        decrypt_image(encrypted, metadata, wrong_password)
+    except WrongPasswordError:
+        results.append(True)
+    else:
+        results.append(False)
     print(f"TEST 2 — Yanlış parola: {status(results[-1])}")
 
     height, width = original.shape[:2]
@@ -139,7 +143,7 @@ def main():
 
     saved = False
     try:
-        if not reports or not all(report["success"] for report in reports):
+        if not reports["regions"] or not reports["all_ok"]:
             raise ValueError("Doğrulanamayan çözülmüş görüntü kaydedilmedi.")
         output_dir = PROJECT_ROOT / "output"
         output_dir.mkdir(parents=True, exist_ok=True)

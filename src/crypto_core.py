@@ -2,13 +2,17 @@
 
 import json
 import os
+import hashlib
+import hmac
 from numbers import Integral
 
 import numpy as np
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+from src.metadata import validate_metadata
 
 FORMAT_VERSION = 1
 KDF_ITERATIONS = 600_000
@@ -17,16 +21,48 @@ NONCE_SIZE = 12
 TAG_SIZE = 16
 
 
-def derive_key(password: str, salt: bytes, iterations: int = KDF_ITERATIONS) -> bytes:
-    """Paroladan 32 baytlık anahtar türetir."""
+class CryptoError(Exception):
+    """Şifreleme işlemlerinin temel hata sınıfıdır."""
+
+
+class WrongPasswordError(CryptoError):
+    """Parola kontrolü başarısız olduğunda bildirilir."""
+
+
+def derive_keys(password: str, salt: bytes, iterations: int = KDF_ITERATIONS) -> tuple[bytes, bytes]:
+    """PBKDF2 ile ana anahtar, HKDF ile ayrı şifreleme ve bütünlük anahtarları türetir.
+
+    PBKDF2-SHA256 çok bloklu çıktıda her 32 bayt için iterasyonları tekrarlar.
+    Yalnızca 32 bayt türetip HKDF ile genişletmek bu ek maliyeti önler;
+    saldırganın tek blokla parola tahmini yapabildiği tasarıma göre kayıp oluşturmaz.
+    """
     if not isinstance(password, str):
         raise ValueError("Parola metin olmalıdır.")
     if not isinstance(salt, bytes) or len(salt) != SALT_SIZE:
         raise ValueError("Salt 16 bayt olmalıdır.")
     if type(iterations) is not int or iterations <= 0:
         raise ValueError("İterasyon sayısı pozitif bir tam sayı olmalıdır.")
-    return PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt,
-                      iterations=iterations).derive(password.encode("utf-8"))
+    # Amaçları ayırmak, aynı anahtarın iki mekanizma arasında paylaşılmasını önler.
+    master_key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt,
+                           iterations=iterations).derive(password.encode("utf-8"))
+    # Anahtarlar değiştiği için önceki türetmeyle şifrelenen dosyalar çözülemez.
+    material = HKDF(algorithm=hashes.SHA256(), length=64, salt=None,
+                    info=b"aes-selective:v1:enc+mac").derive(master_key)
+    return material[:32], material[32:]
+
+
+def _canonical_metadata_bytes(metadata):
+    """HMAC alanı dışındaki tüm üst veriyi kararlı biçimde kodlar."""
+    return json.dumps({name: value for name, value in metadata.items()
+                       if name != "image_hmac"}, sort_keys=True,
+                      separators=(",", ":")).encode("utf-8")
+
+
+def _image_hmac(mac_key, metadata, image):
+    """Üst veri ve tüm görüntü pikselleri için bütünlük değeri hesaplar."""
+    digest = hmac.new(mac_key, _canonical_metadata_bytes(metadata), hashlib.sha256)
+    digest.update(image.tobytes())
+    return digest.hexdigest()
 
 
 def clip_box(bbox, width, height) -> list | None:
@@ -114,12 +150,13 @@ def encrypt_image(image, boxes, password) -> tuple[np.ndarray, dict]:
     _validate_image(image)
     encrypted_image = image.copy()
     salt = os.urandom(SALT_SIZE)
-    key = derive_key(password, salt)
+    key, mac_key = derive_keys(password, salt)
     # Parola ve türetilen anahtar metadata içinde asla saklanmaz.
     metadata = {
         "version": FORMAT_VERSION,
         "kdf": {"algorithm": "PBKDF2-HMAC-SHA256", "iterations": KDF_ITERATIONS,
-                "salt": salt.hex()},
+                "salt": salt.hex(), "key_check": hmac.new(
+                    mac_key, b"aes-selective:key-check", hashlib.sha256).hexdigest()},
         "image_shape": list(image.shape), "regions": [],
     }
     nonces = set()
@@ -137,12 +174,15 @@ def encrypt_image(image, boxes, password) -> tuple[np.ndarray, dict]:
         nonces.add(region["nonce"])
         metadata["regions"].append({"id": len(metadata["regions"]),
                                      "label": selection["label"], **region})
+    metadata["image_hmac"] = _image_hmac(mac_key, metadata, encrypted_image)
+    validate_metadata(metadata)
     return encrypted_image, metadata
 
 
-def decrypt_image(encrypted_image, metadata, password) -> tuple[np.ndarray, list[dict]]:
+def decrypt_image(encrypted_image, metadata, password) -> tuple[np.ndarray, dict]:
     """Kopyayı çözer ve bölge başına doğrulama raporu döndürür."""
     _validate_image(encrypted_image)
+    validate_metadata(metadata)
     if metadata.get("image_shape") != list(encrypted_image.shape):
         raise ValueError("Metadata görüntü boyutu ile gerçek görüntü boyutu uyuşmuyor.")
     if type(metadata.get("version")) is not int or metadata["version"] != FORMAT_VERSION:
@@ -153,7 +193,13 @@ def decrypt_image(encrypted_image, metadata, password) -> tuple[np.ndarray, list
     regions = metadata.get("regions")
     if not isinstance(regions, list):
         raise ValueError("Metadata bölgeleri bir liste olmalıdır.")
-    key = derive_key(password, _decode_hex(kdf.get("salt"), SALT_SIZE), kdf.get("iterations"))
+    key, mac_key = derive_keys(password, _decode_hex(kdf.get("salt"), SALT_SIZE), kdf.get("iterations"))
+    # Bu kontrol ek tahmin avantajı sağlamaz; parola zaten GCM etiketiyle denenebilir.
+    key_check = hmac.new(mac_key, b"aes-selective:key-check", hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(key_check, kdf["key_check"]):
+        raise WrongPasswordError("Parola yanlış.")
+    integrity_ok = hmac.compare_digest(
+        _image_hmac(mac_key, metadata, encrypted_image), metadata["image_hmac"])
     decrypted_image = encrypted_image.copy()
     reports = []
     # Son katman önce çözülür; çakışan ve iç içe bölgeler böyle doğru geri döner.
@@ -162,14 +208,14 @@ def decrypt_image(encrypted_image, metadata, password) -> tuple[np.ndarray, list
                   "label": region.get("label") if isinstance(region, dict) else None,
                   "success": False, "message": ""}
         try:
-            if (not isinstance(region, dict) or type(region.get("id")) is not int
-                    or not isinstance(region.get("label"), str)):
-                raise ValueError("Bölge kimliği veya etiketi geçersiz.")
             decrypt_region(decrypted_image, region, key)
             report.update(success=True, message="Bölge doğrulandı ve çözüldü.")
         except InvalidTag:
-            report["message"] = "Doğrulama başarısız: parola yanlış veya bölge/metadata değiştirilmiş."
+            report["message"] = "Bölge değiştirilmiş: doğrulama başarısız."
         except (ValueError, TypeError, KeyError):
             report["message"] = "Bölge metadata alanları eksik veya geçersiz."
         reports.append(report)
-    return decrypted_image, reports
+    reports.reverse()
+    return decrypted_image, {"password_ok": True, "image_integrity_ok": integrity_ok,
+                             "regions": reports,
+                             "all_ok": integrity_ok and all(item["success"] for item in reports)}
