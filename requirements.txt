@@ -1,5 +1,6 @@
 cryptography
-opencv-python
+# Haar Cascade API'si için OpenCV 4 kullanılır.
+opencv-python>=4.12,<5
 numpy
 pillow
 matplotlib
