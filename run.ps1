@@ -24,9 +24,16 @@ if ($pythonArguments.Count -eq 0) {
     exit 1
 }
 
-$pythonPath = Join-Path $PSScriptRoot 'venv\Scripts\python.exe'
-if (-not (Test-Path -LiteralPath $pythonPath -PathType Leaf)) {
-    Write-Error 'Projenin sanal ortamında Python bulunamadı. Önce proje kökünde python -m venv venv komutunu çalıştırın.'
+$pythonPath = $null
+foreach ($environmentName in @('.venv', 'venv')) {
+    $candidatePath = Join-Path $PSScriptRoot "$environmentName\Scripts\python.exe"
+    if (Test-Path -LiteralPath $candidatePath -PathType Leaf) {
+        $pythonPath = $candidatePath
+        break
+    }
+}
+if ($null -eq $pythonPath) {
+    Write-Error 'Projenin .venv veya venv klasöründe Python bulunamadı. Önce proje kökünde python -m venv .venv komutunu çalıştırın.'
     exit 1
 }
 

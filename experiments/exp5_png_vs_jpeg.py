@@ -16,18 +16,22 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.console import setup_console
+from src.image_io import load_image, save_png, ImageFormatError
 
 setup_console()
 
 
 def save_and_read(path, image, parameters=None):
     """Görüntüyü belirtilen biçimde kaydeder ve diskten tekrar okur."""
-    if not cv2.imwrite(str(path), image, parameters or []):
-        raise OSError(f"Görüntü kaydedilemedi: {path}")
-    loaded_image = cv2.imread(str(path))
-    if loaded_image is None:
-        raise OSError(f"Kaydedilen görüntü okunamadı: {path}")
-    return loaded_image
+    if path.suffix.lower() == ".png":
+        save_png(image, path)
+    else:
+        # JPEG kalite parametrelerini koruyarak Türkçe dosya yollarını destekler.
+        success, encoded = cv2.imencode(path.suffix, image, parameters or [])
+        if not success:
+            raise OSError(f"Görüntü kaydedilemedi: {path}")
+        encoded.tofile(str(path))
+    return load_image(path, cv2.IMREAD_COLOR)
 
 
 def select_region(path, W, H):
@@ -54,9 +58,7 @@ def main():
                             help="İşlenecek görüntünün yolu.")
     args = parser.parse_args()
     path = Path(args.image)
-    image = cv2.imread(str(path)) if path.is_file() else None
-    if image is None:
-        raise ValueError(f"Görüntü bulunamadı veya okunamadı: {path}")
+    image = load_image(path, cv2.IMREAD_COLOR)
     H, W = image.shape[:2]
     output_dir = Path("output")
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -120,5 +122,5 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, KeyError, TypeError, cv2.error) as error:
+    except (ImageFormatError, OSError, ValueError, KeyError, TypeError, cv2.error) as error:
         raise SystemExit(f"Hata: {error}") from None

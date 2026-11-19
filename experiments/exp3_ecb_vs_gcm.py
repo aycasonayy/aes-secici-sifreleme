@@ -18,6 +18,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.console import setup_console
+from src.image_io import load_image, ImageFormatError
 
 setup_console()
 
@@ -46,9 +47,10 @@ def main():
     input_path = root / "images" / "selected" / "image_01.png"
     if not input_path.is_file():
         raise SystemExit(f"Hata: Gerçek görüntü bulunamadı: {input_path}")
-    real_image = cv2.imread(str(input_path))
-    if real_image is None:
-        raise SystemExit(f"Hata: Görüntü okunamadı: {input_path}")
+    try:
+        real_image = load_image(input_path, cv2.IMREAD_COLOR)
+    except ImageFormatError as error:
+        raise SystemExit(f"Hata: {error}") from error
 
     test = np.full((400, 400, 3), 255, dtype=np.uint8)
     cv2.circle(test, (110, 110), 70, (70, 70, 220), thickness=-1)

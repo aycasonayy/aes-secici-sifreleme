@@ -14,6 +14,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.crypto_core import decrypt_image, encrypt_image, WrongPasswordError
 from src.console import setup_console
+from src.image_io import load_image, save_png, ImageFormatError
 
 setup_console()
 
@@ -62,10 +63,7 @@ def main():
           f"{'Değişti':>9} {'Dışı aynı':>10} {'Birebir':>9}  Sonuç")
     for index, (filename, entry) in enumerate(labels.items()):
         try:
-            image_bytes = np.fromfile(str(selected_dir / filename), dtype=np.uint8)
-            image = cv2.imdecode(image_bytes, cv2.IMREAD_UNCHANGED)
-            if image is None:
-                raise ValueError("Görüntü okunamadı.")
+            image = load_image(selected_dir / filename)
             if entry["size"] != [image.shape[1], image.shape[0]]:
                 raise ValueError("Etiket boyutu görüntüyle uyuşmuyor.")
             original = image.copy()
@@ -87,7 +85,7 @@ def main():
                   f"{str(checks[2]):>9}  {status(success)}")
             if index == 0:
                 first = (original, encrypted, decrypted, metadata, entry["boxes"], reports)
-        except (OSError, ValueError, TypeError, KeyError, cv2.error) as error:
+        except (ImageFormatError, OSError, ValueError, TypeError, KeyError, cv2.error) as error:
             print(f"{filename:<24} {'—':>6} {'—':>12} {'—':>12}  ✘ KALDI: {error}")
     results.append(passed == len(labels))
     print(f"{status(results[0])} — Başarılı: {passed}, başarısız: {len(labels) - passed}")
@@ -148,13 +146,12 @@ def main():
         output_dir = PROJECT_ROOT / "output"
         output_dir.mkdir(parents=True, exist_ok=True)
         for name, image in (("original", original), ("encrypted", encrypted), ("decrypted", decrypted)):
-            if not cv2.imwrite(str(output_dir / f"week2_{name}.png"), image):
-                raise OSError("PNG dosyası kaydedilemedi.")
+            save_png(image, output_dir / f"week2_{name}.png")
         (output_dir / "week2_metadata.json").write_text(
             json.dumps(metadata, indent=2, ensure_ascii=False), encoding="utf-8")
         saved = True
         print("Örnek PNG dosyaları ve metadata output/ dizinine kaydedildi.")
-    except (OSError, ValueError, cv2.error) as error:
+    except (ImageFormatError, OSError, ValueError, cv2.error) as error:
         print(f"✘ KALDI — Örnek çıktılar: {error}")
     print(f"Genel özet: {sum(results)}/5 test geçti; {5 - sum(results)} test kaldı. "
           f"{status(all(results) and saved)}")

@@ -45,8 +45,9 @@ aes-secici-sifreleme/
 
 ## Çalıştırma
 
-Windows PowerShell'de proje kökünden `run.ps1` kullanın. Çalıştırıcı, proje içindeki
-`venv\Scripts\python.exe` dosyasını kullanır ve Türkçe karakterler ile ✔/✘ işaretleri
+Windows PowerShell'de proje kökünden `run.ps1` kullanın. Çalıştırıcı önce proje içindeki
+`.venv\Scripts\python.exe`, bulunamazsa `venv\Scripts\python.exe` dosyasını kullanır.
+Türkçe karakterler ile ✔/✘ işaretleri
 için konsol girişini, çıktısını ve Python'u UTF-8 olarak ayarlar. Python'un çıkış
 kodunu geri döndürür; sanal ortamı ayrıca etkinleştirmeniz gerekmez.
 
@@ -67,6 +68,19 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 ```
 
 ## Kurulum
+
+Otomatik testleri proje kökünden tek komutla çalıştırabilirsiniz:
+
+```powershell
+python -m unittest discover -v
+# Projedeki sanal ortamı kullanmak için:
+.\run.ps1 -B -m unittest discover -v
+```
+
+Testler metadata, CLI bütünlüğü ve bozulma kontrollerinin yanında Hafta 2 ve
+görüntü deneylerini de çalıştırır. Veri kullanan deneyler geçici proje kopyalarında
+yürütülür; mevcut `output/` dosyaları değiştirilmez. PowerShell çalıştırıcı testleri
+Windows ve PowerShell gerektirir; diğer sistemlerde atlanır.
 
 Komutları proje kök dizininde çalıştırın.
 

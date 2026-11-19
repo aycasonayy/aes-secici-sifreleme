@@ -3,3 +3,5 @@ opencv-python
 numpy
 pillow
 matplotlib
+# Ham YOLO veri setini hazırlayan experiments/prepare_selected.py için.
+PyYAML

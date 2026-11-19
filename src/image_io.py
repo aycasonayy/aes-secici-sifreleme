@@ -11,11 +11,11 @@ class ImageFormatError(Exception):
     """Görüntü okuma, yazma veya biçim hatasını bildirir."""
 
 
-def load_image(path) -> np.ndarray:
-    """Görüntüyü özgün kanal düzeniyle okur."""
+def load_image(path, flags=cv2.IMREAD_UNCHANGED) -> np.ndarray:
+    """Görüntüyü varsayılan olarak özgün, istenirse belirtilen kanal düzeniyle okur."""
     try:
         data = np.fromfile(str(path), dtype=np.uint8)
-        image = cv2.imdecode(data, cv2.IMREAD_UNCHANGED)
+        image = cv2.imdecode(data, flags)
     except (OSError, ValueError, cv2.error) as error:
         raise ImageFormatError(f"Görüntü okunamadı: {path}") from error
     if image is None:
