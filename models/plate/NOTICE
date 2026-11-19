@@ -1,0 +1,17 @@
+AES Seçici Görüntü Şifreleme — plaka modeli atıfları
+
+Bu bildirim proje tarafından kaynak atfı amacıyla oluşturulmuştur.
+
+Model yayıncısı: Autolane
+Model: yolox_plates_s.onnx
+Kaynak: https://huggingface.co/autolane/yolox-s-alpr
+Sabit kaynak commit'i: 72332940134a1afd244576e09f84dc8fe94414a2
+Yayıncı model kartındaki lisans bildirimi: Apache-2.0
+
+Modelin temel mimarisi YOLOX'tur.
+YOLOX: Copyright (c) Megvii, Inc. and its affiliates.
+Kaynak: https://github.com/Megvii-BaseDetection/YOLOX/tree/0.3.0
+Apache-2.0 lisans metni LICENSE dosyasında korunmuştur.
+
+Yayıncının kaynak model kartı MODEL_CARD.md içinde değiştirilmeden saklanır.
+Dosya adresleri, sürüm, boyut ve SHA-256 source.json içinde kayıtlıdır.

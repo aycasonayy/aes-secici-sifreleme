@@ -1,0 +1,22 @@
+{
+  "repository": "https://huggingface.co/autolane/yolox-s-alpr",
+  "commit": "72332940134a1afd244576e09f84dc8fe94414a2",
+  "model": "yolox_plates_s.onnx",
+  "model_url": "https://huggingface.co/autolane/yolox-s-alpr/resolve/72332940134a1afd244576e09f84dc8fe94414a2/yolox_plates_s.onnx",
+  "model_card_url": "https://huggingface.co/autolane/yolox-s-alpr/resolve/72332940134a1afd244576e09f84dc8fe94414a2/README.md",
+  "license": "apache-2.0",
+  "license_basis": "Publisher model-card metadata; Apache-2.0 text retained from YOLOX upstream",
+  "license_text_url": "https://raw.githubusercontent.com/Megvii-BaseDetection/YOLOX/0.3.0/LICENSE",
+  "sha256": "f9302f8c9a951861cf5e1266951d3962ce299b6636e73fa32032ffe38fe90ee7",
+  "size_bytes": 35753707,
+  "input_size": [
+    640,
+    640
+  ],
+  "output_shape": [
+    1,
+    8400,
+    6
+  ],
+  "upstream_preprocessing": "https://github.com/Megvii-BaseDetection/YOLOX/tree/0.3.0/demo/ONNXRuntime"
+}
