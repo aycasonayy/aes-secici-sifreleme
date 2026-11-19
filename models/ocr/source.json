@@ -1,0 +1,23 @@
+{
+  "engine": "Tesseract",
+  "version": "tesseract v5.5.3.20260724",
+  "windows_archive_url": "https://github.com/tesseract-ocr/tesseract/releases/download/5.5.3/tesseract-ocr-w64-setup-5.5.3.20260724.exe",
+  "windows_archive_sha256": "bee9e3434bd94fd65387d9be28cd467a41f61b1275383b55b0f59a1331270ae4",
+  "runtime_executable": ".tools/tesseract/tesseract.exe",
+  "runtime_executable_sha256": "c66f0f12ed76f6aa455dac97684bbc86756d6a732380bee09122454cfda3f420",
+  "model_repository": "https://github.com/tesseract-ocr/tessdata_fast",
+  "model_commit": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+  "license": "Apache-2.0",
+  "models": {
+    "eng": {
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/eng.traineddata",
+      "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+      "size_bytes": 4113088
+    },
+    "tur": {
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/tur.traineddata",
+      "sha256": "7393381111e1152420fc4092cb44eef4237580d21b92bf30d7d221aad192c6b7",
+      "size_bytes": 4550554
+    }
+  }
+}

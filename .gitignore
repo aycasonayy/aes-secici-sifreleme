@@ -18,6 +18,9 @@ ENV/
 .env
 .env.*
 
+# Yerel OCR motoru; kaynak ve model bilgileri models/ocr içinde tutulur.
+.tools/
+
 # Test, kapsam ve araç önbellekleri
 .pytest_cache/
 .mypy_cache/
