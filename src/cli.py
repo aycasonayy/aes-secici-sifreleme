@@ -123,10 +123,13 @@ def main(argv=None):
         metadata = read_metadata(args)
         decrypted, report = decrypt_image(encrypted, metadata, read_password(args))
         print_report(report)
+        if not report["all_ok"]:
+            print("HATA: Bütünlük doğrulaması başarısız. Çözülmüş görüntü kaydedilmedi.")
+            return 3
         if args.command == "decrypt":
             path = save_png(decrypted, Path(args.out_dir) / f"{Path(args.image).stem}_dec.png")
             print(f"Çözülmüş görüntü: {path}")
-        return 0 if report["all_ok"] else 3
+        return 0
     except WrongPasswordError:
         print("Parola yanlış.")
         return 2
