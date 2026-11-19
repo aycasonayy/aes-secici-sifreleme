@@ -34,6 +34,7 @@ def edit_distance(first, second):
 def score_regions(predictions, references):
     result = {}
     all_ious = []
+    label_ious = {}
     for label in LABELS:
         predicted = [region["bbox"] for region in predictions if region["label"] == label]
         expected = [region["bbox"] for region in references if region["label"] == label]
@@ -41,7 +42,9 @@ def score_regions(predictions, references):
         result[label] = {"tp": len(matches), "fp": len(predicted) - len(matches),
                          "fn": len(expected) - len(matches)}
         all_ious.extend(match["iou"] for match in matches)
+        label_ious[label] = [match["iou"] for match in matches]
     result["ious"] = all_ious
+    result["ious_by_label"] = label_ious
     return result
 
 
@@ -57,7 +60,7 @@ def _aggregate(rows, key):
     all_ious = [value for row in rows for value in row[key]["ious"]]
     for label in LABELS:
         tp, fp, fn = (sum(row[key][label][name] for row in rows) for name in ("tp", "fp", "fn"))
-        per_label[label] = _metrics(tp, fp, fn, [])
+        per_label[label] = _metrics(tp, fp, fn, [value for row in rows for value in row[key]["ious_by_label"][label]])
     tp, fp, fn = (sum(item[name] for item in per_label.values()) for name in ("tp", "fp", "fn"))
     return {"overall": _metrics(tp, fp, fn, all_ious), "per_label": per_label}
 
@@ -66,21 +69,23 @@ def _literal(text, label):
     return re.sub(r"[^0-9]", "", text) if label in ("tc_id", "phone") else re.sub(r"\s+", "", text).casefold()
 
 
-def evaluate_synthetic_ocr(engine=None, visualization_dir=None):
+def evaluate_synthetic_ocr(engine=None, visualization_dir=None, *,
+                           dataset_factory=create_synthetic_dataset,
+                           classifier=classify_sensitive_words):
     """Referans metin yalnızca ölçümde ve açıkça ayrılmış ideal-metin kontrolünde kullanılır."""
     engine = TesseractOCR() if engine is None else engine
     rows = []
     with tempfile.TemporaryDirectory(prefix="aes-synthetic-ocr-") as folder:
         folder = Path(folder)
-        labels = create_synthetic_dataset(folder)
+        labels = dataset_factory(folder)
         for filename, reference in labels.items():
             image = load_image(folder / "images" / filename)
             words = engine.read_words(image)
-            predictions = classify_sensitive_words(words, image.shape)
+            predictions = classifier(words, image.shape)
             ideal_words = [OCRWord(item["text"], tuple(item["bbox"]), tuple(item["line_id"]))
                            for item in reference["words"]]
             # Bu dal gerçek OCR değildir; sınıflandırmayı tanıma hatalarından ayırır.
-            ideal_predictions = classify_sensitive_words(ideal_words, image.shape)
+            ideal_predictions = classifier(ideal_words, image.shape)
             expected_text = " ".join(reference["lines"])
             actual_text = " ".join(word.text for word in words)
             expected_text = re.sub(r"\s+", " ", expected_text).strip()
@@ -133,7 +138,7 @@ def ocr_markdown(report):
              "Sayıların bir kişiye atanmadığı garanti edilemez; kontrol basamağı kimlik/sahiplik doğrulamaz.",
              "E-posta örnekleri ayrılmış example.invalid alanını kullanır; numaralar aranmaz/sorgulanmaz.",
              "Koordinat eşleştirmesi sınıf bazında bire bir ve IoU ≥ 0,50'dir; IoU yalnızca TP çiftlerindedir.",
-             "Bu küçük sentetik küme gerçek kimlik belgelerine genellenemez; parametre taraması yapılmamıştır.", "",
+             "Bu küçük sentetik küme gerçek belgelere genellenemez; önce/sonra ve ayar karşılaştırması compare_sensitive_text.py içindedir.", "",
              "| Akış | TP | FP | FN | Precision | Recall | Ort. IoU |",
              "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
     actual_title = "Gerçek OCR + sınıflandırma" if report["real_ocr"] else "Mock/özel motor + sınıflandırma"

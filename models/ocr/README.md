@@ -54,3 +54,20 @@ Görüntü PNG olarak stdin'e iletilir; OCR TSV sonucu bellekte işlenir. Kalıc
 metin dosyası üretilmez. Bu modeller yalnızca metin/kelime kutusu çıkarır;
 T.C./telefon/e-posta sınıflandırması `src/ocr.py` içindeki bağımsız kodla yapılır.
 Eksik/bozuk model ve motor hatası boş sonuç olarak gizlenmez.
+
+## OCR İyileştirmesi: Ek Best Modeli
+
+Resmî [tessdata_best 4.1.0](https://github.com/tesseract-ocr/tessdata_best/tree/e2aad9b983032bb1beff9133104a67cdbb87ca4d)
+İngilizce modeli, `eng_best.traineddata` adıyla mevcut fast modellerinin yanına eklendi.
+Fast modelleri değiştirilmedi. Commit: `e2aad9b983032bb1beff9133104a67cdbb87ca4d`.
+Boyut: 15.400.601 bayt; SHA-256:
+`8280aed0782fe27257a68ea10fe7ef324ca0f8d85bd2fd145d1c2b560bcb66ba`.
+Lisans Apache-2.0; aynı dizindeki Apache-2.0 lisans metni geçerlidir.
+İlk hash resmî HTTPS kaynağından alınan dosyadan kaydedildi; bağımsız upstream
+hash manifest'i olduğu iddia edilmez. Sabit URL, commit ve hash `source.json`
+içindedir; mevcut kurulum betiği ek modeli de doğrulayarak hazırlar.
+
+Varsayılan hibrit akış fast tur+eng ilk geçişini korur; best İngilizce modeli yalnızca
+çözülemeyen telefon/e-posta satırlarında seçici ikinci okuma için kullanılır.
+İki dilde metin desteği ilk geçişte sürer; ikinci geçiş ASCII telefon/e-posta
+biçimlerini hedefler. Hata boş listeyle gizlenmez ve runtime sırasında model indirilmez.

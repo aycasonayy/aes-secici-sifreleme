@@ -6,7 +6,7 @@ pillow
 matplotlib
 # Ham YOLO veri setini hazırlayan experiments/prepare_selected.py için.
 PyYAML
-# OCR: Tesseract 5.5.3 yerel programı + resmî tur/eng tessdata_fast modelleri.
+# OCR: Tesseract 5.5.3 + resmî tur/eng tessdata_fast ve eng tessdata_best modelleri.
 # Python adaptörü yalnızca stdlib subprocess/csv ile mevcut OpenCV/NumPy'yi kullanır.
 # Kurulum: python experiments/setup_ocr.py (Windows arşivi için 7z gerekir).
 # EasyOCR kurulmaz: opencv-python-headless mevcut cv2 dağıtımıyla çakışır.

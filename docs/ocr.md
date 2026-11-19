@@ -30,6 +30,10 @@ değiştirilmemiştir. Python bağımlılıkları ve haricî motor gereksinimi
 Motor ve modellerin lisansı, kaynakları, sabit sürüm ve SHA-256 bilgileri:
 [models/ocr/README.md](../models/ocr/README.md).
 
+İyileştirme sürümü resmî `tessdata_best` 4.1.0 İngilizce modelini
+`eng_best.traineddata` adıyla ekler (Apache-2.0; yaklaşık 15,4 MB).
+Fast modelleri ve Python bağımlılıkları değiştirilmez.
+
 ## API ve Bölge Biçimi
 
 ```python
@@ -50,7 +54,15 @@ tek blok sayfa çözümlemesi (`--psm 6`) ve 300 DPI bildirimiyle çalıştırı
 baytları stdin'e, TSV stdout'a gider. Algılanan kelime kutuları gerçek yeniden
 boyutlandırma oranlarıyla özgün görüntüye çevrilir ve sınırlarına kırpılır.
 Ölçek 0,5–4 aralığında; varsayılan zaman aşımı 30 saniyedir. Ayarlar sentetik
-sonuçlar görüldükten sonra taranıp yükseltilmemiştir.
+sonuçları için PSM 3/6/11 ve eşikleme karşılaştırılmıştır; varsayılan PSM 6
+ve gri ön işleme korunmuştur.
+
+Varsayılan `profile="hybrid"`, fast tur+eng ilk geçişinde doğrulanan alanları korur.
+Yalnızca çözülemeyen telefon/e-posta adayı satırlar için best İngilizce modelinin
+ikinci tam sayfa okumasından öneri alır; kimlik rakamlarını bu yolla değiştirmez.
+`psm`, `preprocess` (gray/otsu/adaptive), `profile` (fast/best/hybrid) ve `recover`
+seçenekleri deneyleri tekrar üretmek içindir. `profile="fast", recover=False` ve
+sınıflandırıcıda `repair=False` eski akışı tekrarlar.
 
 `classify_sensitive_words(words, image_shape)` saf sınıflandırma katmanıdır.
 Tesseract satır kimliklerini kullanır; aynı satırdaki yakın kelimeleri ve bunların
@@ -77,9 +89,20 @@ daraltmadan birleştirilir.
   ayırdığı boşluklar birleştirilir. Unicode e-posta/IDN desteği veya DNS sorgusu yoktur.
 
 Uzun sayısal dizilerde kayan pencereyle rastgele 10/11 hanelik alt parçalar aranmaz.
-`O/0`, `I/1` gibi OCR karakterleri otomatik değiştirilmez. Kontrol basamağının veya
+`O/0`, `I/1` gibi OCR karakterleri genel olarak değiştirilmez. Kontrol basamağının veya
 OCR'nin tek rakam hatası, gerçek bir hassas bilginin kaçırılmasına yol açabilir.
 Yanlış pozitiflerin az olması, eksiksiz koruma anlamına gelmez.
+
+İki ayrı @ içeren e-posta adayında yalnızca ilk @, yerel bölümde rakam komşuluğu
+ve Tesseract karakter seçeneklerinde en iyi karaktere göre en az %10 göreli 0
+desteği varsa 0 olarak yeniden değerlendirilir. Bu eşik bir olasılık veya doğruluk
+garantisi değildir. Gerçek ikinci @ korunur; eksik @ üretilmez. PSM 7 ile en fazla
+dört aday satır yeniden okunur. Her alt işlem için zaman aşımı geçerlidir;
+ikinci sayfa ve satır geçişleri toplam gecikmeyi artırır.
+
+Çok yakın e-posta parçaları geometrik boşluk sınırıyla birleştirilir; karakter
+indeksleri özgün kelime kutularına taşınır. Seçilmiş Unicode noktalama işaretleri
+normalize edilir. Telefon harfleri ve kimlik kontrol basamakları değiştirilmez.
 
 ## Sentetik Veri ve Ölçüm
 
@@ -98,7 +121,7 @@ ayrılmış `.invalid` alanını kullanır. Üretilen dosyalar işlem sonunda te
 
 ```powershell
 .\run.ps1 -B experiments/evaluate_sensitive_text.py --visualize
-.\run.ps1 -B experiments/evaluate_sensitive_text.py --markdown docs/ocr_results.md
+.\run.ps1 -B experiments/compare_sensitive_text.py --candidates --markdown docs/ocr_results.md
 .\run.ps1 -B -m unittest tests.test_sensitive_text -v
 .\run.ps1 -B -m unittest tests.test_ocr_integration -v
 .\run.ps1 -B -m unittest discover -v
@@ -115,11 +138,24 @@ metni ölçümünde gerçek kutunun içindeki OCR kelime merkezleri seçilir; sa
 ayraçlar, e-postada boşluklar kaldırılır. Bu alan metni ölçümü de referans kullanan
 bir değerlendirmedir; gerçek tespit fonksiyonunun girdisi değildir.
 
-Gerçek OCR zinciri 24 bölgeden 13'ünü buldu: TP=13, FP=0, FN=11; precision %100,
+İlk sürümün gerçek OCR zinciri 24 bölgeden 13'ünü buldu: TP=13, FP=0, FN=11; precision %100,
 recall %54,17, TP çiftlerinde ortalama IoU 0,96050. T.C. 8/8, telefon 4/8, e-posta
 1/8 bulundu. Sayfa CER %3,69; hassas alan CER %5,54; alan metninin tam kurtarılması
 %45,83. İdeal metin kontrolü 24/24 olsa da bu sonuç gerçek OCR hatalarını ortadan
 kaldırmaz. Yüksek precision'ın yanında düşük telefon/e-posta recall'ı gizlenmez.
+
+Tarihsel rapor `ocr_results_baseline.md` içinde aynen korunmuştur. Üç kümenin
+önce/sonra sonuçları, ilk 11 kaçırmanın analizi ve olumsuz model denemesi
+`ocr_results.md` içindedir. Ayrı 16 görüntülük ilk kontrol kümesi model regresyonunu
+gösterdiğinden tanısal olarak kullanılmıştır; kör test değildir. Ardından sabitlenen
+akış için farklı tohum/font/boyut/konumla son 16 görüntülük doğrulama kümesi
+oluşturulmuştur. Kaydedilen font bilgisiyle ölçümler aynı ortamda tekrarlanabilir;
+başka font/motor sürümünde sonuçlar değişebilir.
+
+Ek mantık/mock testleri `tests/test_ocr_improvements.py`, gerçek motorlu iyileşme
+testi `tests/test_ocr_improvements_integration.py` içindedir. Önceki testlerin
+içeriği değiştirilmemiştir. Yeni kümeler `experiments/synthetic_ocr_holdout.py`
+ile yalnızca geçici dizinlerde üretilir.
 
 ## Gizlilik ve Sınırlamalar
 
