@@ -17,6 +17,13 @@ from src.console import setup_console
 from src.image_io import load_image, save_png
 from src.roi import (DETECTION_PARAMETERS, DUPLICATE_IOU_THRESHOLD, FACE_CASCADE_NAME,
                      box_iou, detect_faces)
+from src.yunet import (YUNET_MODEL_PATH, YUNET_MODEL_SHA256, YUNET_INPUT_SIZE,
+                       YUNET_SCORE_THRESHOLD, YUNET_NMS_THRESHOLD, YUNET_TOP_K,
+                       FaceDetectionError, YuNetDetector)
+
+# Sonuçlara bakılarak en iyi ayarı seçmek yerine önceden belirlenen küçük karşılaştırma.
+YUNET_COMPARISON_CONFIGURATIONS = (((640, 640), 0.6), ((640, 640), 0.9),
+                                  ((1280, 1280), 0.6), ((1280, 1280), 0.9))
 
 
 def match_boxes(predictions, ground_truth, iou_threshold=0.5):
@@ -65,13 +72,30 @@ def _draw_evaluation(image, predictions, ground_truth, matches):
     return image
 
 
-def evaluate_dataset(selected_dir, iou_threshold=0.5, visualization_dir=None):
+def evaluate_dataset(selected_dir, iou_threshold=0.5, visualization_dir=None, *,
+                     method="haar", input_size=YUNET_INPUT_SIZE,
+                     score_threshold=YUNET_SCORE_THRESHOLD, nms_threshold=YUNET_NMS_THRESHOLD,
+                     model_path=YUNET_MODEL_PATH):
     """Tüm görüntüleri değerlendirir; plaka etiketlerini yüz hesabına katmaz."""
     match_boxes([], [], iou_threshold)
     selected_dir = Path(selected_dir)
     labels = json.loads((selected_dir / "labels.json").read_text(encoding="utf-8"))
     if not isinstance(labels, dict) or not labels:
         raise ValueError("Etiket dosyası boş veya geçersiz.")
+    if method == "haar":
+        detect = detect_faces
+        model_name = FACE_CASCADE_NAME
+        parameters = DETECTION_PARAMETERS
+    elif method == "yunet":
+        detector = YuNetDetector(model_path=model_path, input_size=input_size,
+                                 score_threshold=score_threshold, nms_threshold=nms_threshold)
+        detect = detector.detect
+        model_name = Path(model_path).name
+        parameters = {"input_size": list(input_size), "score_threshold": score_threshold,
+                      "nms_threshold": nms_threshold, "top_k": YUNET_TOP_K,
+                      "backend": "OpenCV", "target": "CPU", "model_sha256": YUNET_MODEL_SHA256}
+    else:
+        raise ValueError("Tespit yöntemi haar veya yunet olmalıdır.")
     rows = []
     all_ious = []
     for filename, entry in labels.items():
@@ -90,7 +114,7 @@ def evaluate_dataset(selected_dir, iou_threshold=0.5, visualization_dir=None):
         # Model hatasını sıfır tespit gibi raporlamaz; değerlendirme başarısız olur.
         with warnings.catch_warnings():
             warnings.simplefilter("error", RuntimeWarning)
-            predictions = [region["bbox"] for region in detect_faces(image)]
+            predictions = [region["bbox"] for region in detect(image)]
         matches = match_boxes(predictions, ground_truth, iou_threshold)
         true_positives = len(matches)
         rows.append({"image": filename, "ground_truth_count": len(ground_truth),
@@ -104,9 +128,9 @@ def evaluate_dataset(selected_dir, iou_threshold=0.5, visualization_dir=None):
     tp = sum(row["tp"] for row in rows)
     fp = sum(row["fp"] for row in rows)
     fn = sum(row["fn"] for row in rows)
-    return {"opencv_version": cv2.__version__, "model": FACE_CASCADE_NAME,
-            "parameters": DETECTION_PARAMETERS, "equalize_histogram": True,
-            "duplicate_iou_threshold": DUPLICATE_IOU_THRESHOLD,
+    return {"method": method, "opencv_version": cv2.__version__, "model": model_name,
+            "parameters": parameters, "equalize_histogram": method == "haar",
+            "duplicate_iou_threshold": DUPLICATE_IOU_THRESHOLD if method == "haar" else None,
             "matching": "maximum_cardinality_one_to_one", "iou_threshold": iou_threshold,
             "image_count": len(rows), "ground_truth_count": tp + fn,
             "prediction_count": tp + fp, "tp": tp, "fp": fp, "fn": fn,
@@ -116,6 +140,49 @@ def evaluate_dataset(selected_dir, iou_threshold=0.5, visualization_dir=None):
             "per_image": rows}
 
 
+def compare_detectors(selected_dir, iou_threshold=0.5, visualization_dir=None, *, model_path=YUNET_MODEL_PATH):
+    """Haar ve önceden belirlenen dört YuNet ayarını aynı kurallarla değerlendirir."""
+    folder = Path(visualization_dir) if visualization_dir is not None else None
+    reports = [evaluate_dataset(selected_dir, iou_threshold, folder / "haar" if folder else None)]
+    for input_size, score_threshold in YUNET_COMPARISON_CONFIGURATIONS:
+        name = f"yunet_{input_size[0]}_{score_threshold}"
+        reports.append(evaluate_dataset(
+            selected_dir, iou_threshold, folder / name if folder else None, method="yunet",
+            input_size=input_size, score_threshold=score_threshold, model_path=model_path))
+    return reports
+
+
+def comparison_markdown(reports):
+    """Özet ve görüntü bazında sonuçları ayrı bir Markdown tabloya dönüştürür."""
+    lines = ["# Haar ve YuNet Karşılaştırması", "",
+             f"IoU ≥ {reports[0]['iou_threshold']:.2f}, en fazla sayıda bire bir eşleşme; yalnızca yüz etiketleri.",
+             f"Görüntü: {reports[0]['image_count']}; gerçek yüz: {reports[0]['ground_truth_count']}; "
+             f"OpenCV: {reports[0]['opencv_version']}.",
+             "Ort. IoU yalnızca eşleşmiş çiftler üzerinden hesaplanır.", "",
+             "640/1280 giriş boyutu ve 0,60/0,90 skor eşikleri sonuçlara bakılmadan önce belirlenmiştir.",
+             "Varsayılan YuNet ayarı 640×640 ve 0,60'tır; 1280 sonuçları keşif amaçlıdır.",
+             "Bu veri setinden en iyi ayarı seçmek bağımsız doğrulama sayılmaz; ayrı doğrulama kümesi yoktur.",
+             "Otomatik şifreleme yapılmaz; kullanıcı kontrolü ve manuel düzeltme arayüzü bu aşamada yoktur.",
+             "Model kaynağı, sabit commit ve MIT lisansı: [models/README.md](../models/README.md).", "",
+             "| Yöntem | Giriş | Skor eşiği | TP | FP | FN | Precision | Recall | Ort. IoU |",
+             "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
+    for report in reports:
+        parameters = report["parameters"]
+        size = "özgün" if report["method"] == "haar" else "×".join(map(str, parameters["input_size"]))
+        score = "—" if report["method"] == "haar" else str(parameters["score_threshold"])
+        precision = "tanımsız" if report["precision"] is None else f"%{report['precision'] * 100:.2f}"
+        recall = "tanımsız" if report["recall"] is None else f"%{report['recall'] * 100:.2f}"
+        iou = "tanımsız" if report["mean_matched_iou"] is None else f"{report['mean_matched_iou']:.5f}"
+        lines.append(f"| {report['method']} | {size} | {score} | {report['tp']} | {report['fp']} "
+                     f"| {report['fn']} | {precision} | {recall} | {iou} |")
+    for report in reports:
+        lines.extend(["", f"## {report['method']} — {json.dumps(report['parameters'], ensure_ascii=False)}", "",
+                      "| Görüntü | Gerçek yüz | TP | FP | FN |", "| --- | ---: | ---: | ---: | ---: |"])
+        lines.extend(f"| {row['image']} | {row['ground_truth_count']} | {row['tp']} | {row['fp']} | {row['fn']} |"
+                     for row in report["per_image"])
+    return "\n".join(lines) + "\n"
+
+
 def main(argv=None):
     setup_console()
     parser = argparse.ArgumentParser(description=__doc__)
@@ -123,10 +190,27 @@ def main(argv=None):
     parser.add_argument("--iou-threshold", type=float, default=0.5)
     parser.add_argument("--visualize", action="store_true", help="Görselleri geçici klasörde üretip temizle.")
     parser.add_argument("--json", action="store_true", help="Ayrıntılı sonucu JSON olarak standart çıktıya yaz.")
+    parser.add_argument("--method", choices=("haar", "yunet", "compare"), default="haar")
+    parser.add_argument("--input-size", type=int, default=YUNET_INPUT_SIZE[0])
+    parser.add_argument("--score-threshold", type=float, default=YUNET_SCORE_THRESHOLD)
+    parser.add_argument("--model", type=Path, default=YUNET_MODEL_PATH)
+    parser.add_argument("--markdown", type=Path, help="Karşılaştırma tablosunu belirtilen Markdown dosyasına yaz.")
     args = parser.parse_args(argv)
     with tempfile.TemporaryDirectory(prefix="aes-face-evaluation-") as folder:
-        report = evaluate_dataset(args.selected_dir, args.iou_threshold,
-                                  folder if args.visualize else None)
+        visualization_dir = folder if args.visualize else None
+        if args.method == "compare":
+            reports = compare_detectors(args.selected_dir, args.iou_threshold, visualization_dir,
+                                         model_path=args.model)
+            table = comparison_markdown(reports)
+            if args.markdown:
+                args.markdown.write_text(table, encoding="utf-8")
+            print(json.dumps(reports, ensure_ascii=False, indent=2) if args.json else table)
+            return 0
+        if args.markdown:
+            parser.error("--markdown yalnızca --method compare ile kullanılabilir.")
+        report = evaluate_dataset(args.selected_dir, args.iou_threshold, visualization_dir,
+                                  method=args.method, input_size=(args.input_size, args.input_size),
+                                  score_threshold=args.score_threshold, model_path=args.model)
         if args.json:
             print(json.dumps(report, ensure_ascii=False, indent=2))
         else:
@@ -145,4 +229,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except FaceDetectionError as error:
+        raise SystemExit(f"Yüz tespiti hatası: {error}") from error
