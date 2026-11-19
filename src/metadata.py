@@ -13,6 +13,15 @@ REQUIRED_FIELDS = {"version", "kdf", "image_shape", "regions", "image_hmac"}
 KDF_FIELDS = {"algorithm", "iterations", "salt", "key_check"}
 REGION_FIELDS = {"id", "label", "box", "nonce", "tag"}
 FORBIDDEN_FIELDS = {"password", "parola", "secret", "secret_key", "private_key", "aes_key", "enc_key", "mac_key"}
+MAX_KDF_ITERATIONS = 2_000_000
+
+
+def validate_kdf_iterations(iterations):
+    """Dış girdinin PBKDF2 iş yükünü sınırlar; boolean değerleri kabul etmez."""
+    if type(iterations) is not int or not 1 <= iterations <= MAX_KDF_ITERATIONS:
+        raise MetadataError(
+            f"PBKDF2 iterasyon sayısı 1 ile {MAX_KDF_ITERATIONS:,} arasında "
+            "bir tam sayı olmalıdır (boolean kabul edilmez).")
 
 
 def assert_no_secrets(data):
@@ -53,8 +62,7 @@ def validate_metadata(data):
         raise MetadataError("Eksik veya geçersiz KDF bilgileri.")
     if kdf["algorithm"] != "PBKDF2-HMAC-SHA256":
         raise MetadataError("Desteklenmeyen KDF algoritması.")
-    if type(kdf["iterations"]) is not int or kdf["iterations"] < 1:
-        raise MetadataError("Geçersiz PBKDF2 iterasyon sayısı.")
+    validate_kdf_iterations(kdf["iterations"])
     if not _is_hex(kdf["salt"], 16):
         raise MetadataError("Salt 16 baytlık hex metin olmalıdır.")
     if not _is_hex(kdf["key_check"], 32):

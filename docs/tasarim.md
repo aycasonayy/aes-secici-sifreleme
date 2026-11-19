@@ -14,6 +14,19 @@ Paroladan anahtar üretmek için PBKDF2-HMAC-SHA256 kullanılacaktır. Her şifr
 
 PBKDF2 ile türetilen 32 baytlık `master_key`, HKDF-SHA256 ile `salt=None` ve `info=b"aes-selective:v1:enc+mac"` kullanılarak 64 bayta genişletilir; ilk 32 bayt `enc_key`, son 32 bayt `mac_key` olarak ayrılır. PBKDF2-SHA256 doğrudan 64 bayt üretirse her 32 baytlık blok için tüm iterasyonları yeniden çalıştırır; saldırgan ise önceki tasarımda yalnızca ilk bloktan elde ettiği şifreleme anahtarı ve GCM etiketiyle parola tahminini sınayabilir. PBKDF2 + HKDF yapısı bu ek türetme maliyetini önlerken şifreleme ve HMAC için ayrı anahtarlar sağlar; metadata içindeki `kdf.algorithm` değeri `PBKDF2-HMAC-SHA256` olarak korunur. Bu değişiklik anahtarları değiştirdiğinden önceki türetme yöntemiyle şifrelenen dosyalar yeni uygulamayla çözülemez.
 
+Metadata'daki `kdf.iterations`, anahtar türetme başlamadan önce **1–2.000.000**
+aralığında tam sayı olarak doğrulanır; boolean, metin ve ondalıklı değerler
+reddedilir. Üst sınır `src/metadata.py` içindeki `MAX_KDF_ITERATIONS` sabitidir;
+metadata doğrulaması ve doğrudan `derive_keys()` çağrısı aynı kontrolü kullanır.
+Bu yerel iş yükü sınırı, tek bir metadata girdisinin PBKDF2 maliyetini varsayılanın
+yaklaşık 3,33 katıyla sınırlar; sabit süre garantisi veya istek hız sınırı değildir.
+Yeni şifrelemelerde **600.000** iterasyon korunur. Daha düşük pozitif değerler,
+mevcut dosyaları gereksiz yere reddetmemek için kabul edilir; yeni şifreleme ayarı
+olarak önerilmez. Geçersiz değerlerde `decrypt` ve `verify`, çıktı yazmadan `4`
+döndürür. Format sürümü **1** olarak kalır; mevcut PBKDF2+HKDF biçimindeki
+600.000 iterasyonlu dosyalar etkilenmez. Bu kontrol, HKDF öncesindeki eski
+dosyalara destek veya metadata dönüşümü eklemez.
+
 600.000 iterasyon, [OWASP parola saklama rehberinin PBKDF2-HMAC-SHA256 için belirttiği iş yüküyle](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html#pbkdf2) uyumludur. Bu rehberin bağlamı parola saklamadır; projede PBKDF2 parametresi için referans alınmıştır.
 
 Ön deneyde bu ayarla anahtar türetme 90,663 ms, yaklaşık 90 ms sürmüştür. Ölçülen ortamda bu gecikme kısa bir kullanıcı işlemi için düşük kabul edilmiştir. İş yükü, saldırganın her parola tahmininde de tekrarlandığından kaba kuvvet denemelerini düşük iterasyon sayılarına göre ciddi ölçüde yavaşlatır. Süre donanıma bağlıdır; zayıf bir parola yalnızca iterasyon artırılarak güvenli hâle getirilemez. Anahtar görüntü başına bir kez türetilecek ve bölgeler için farklı nonce değerleriyle kullanılacaktır.

@@ -12,7 +12,7 @@ from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
-from src.metadata import validate_metadata
+from src.metadata import validate_metadata, validate_kdf_iterations
 
 FORMAT_VERSION = 1
 KDF_ITERATIONS = 600_000
@@ -40,8 +40,7 @@ def derive_keys(password: str, salt: bytes, iterations: int = KDF_ITERATIONS) ->
         raise ValueError("Parola metin olmalıdır.")
     if not isinstance(salt, bytes) or len(salt) != SALT_SIZE:
         raise ValueError("Salt 16 bayt olmalıdır.")
-    if type(iterations) is not int or iterations <= 0:
-        raise ValueError("İterasyon sayısı pozitif bir tam sayı olmalıdır.")
+    validate_kdf_iterations(iterations)
     # Amaçları ayırmak, aynı anahtarın iki mekanizma arasında paylaşılmasını önler.
     master_key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt,
                            iterations=iterations).derive(password.encode("utf-8"))
