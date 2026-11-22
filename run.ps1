@@ -38,7 +38,9 @@ if ($null -eq $pythonPath) {
 }
 
 $writer = $null
+$previousPythonUnbuffered = $env:PYTHONUNBUFFERED
 try {
+    $env:PYTHONUNBUFFERED = "1"
     if ($logEnabled) {
         $logDirectory = Join-Path $PSScriptRoot 'output\logs'
         [System.IO.Directory]::CreateDirectory($logDirectory) | Out-Null
@@ -58,6 +60,7 @@ try {
         $pythonExitCode = $LASTEXITCODE
     }
 } finally {
+    $env:PYTHONUNBUFFERED = $previousPythonUnbuffered
     if ($null -ne $writer) {
         $writer.Dispose()
     }

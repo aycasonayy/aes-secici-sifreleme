@@ -4,12 +4,15 @@ Proje kökünden: python -B -m unittest experiments.test_cli_integrity -v
 """
 
 import copy
+import io
 import json
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from contextlib import redirect_stderr, redirect_stdout
+from unittest.mock import patch
 
 import numpy as np
 
@@ -44,10 +47,20 @@ class CliIntegrityTests(unittest.TestCase):
 
     def run_cli(self, command="decrypt", password=None):
         """Tüm olası çıktıları teste özel geçici klasöre yönlendirir."""
-        return subprocess.run(
-            [sys.executable, "-B", "-m", "src.cli", command,
+        return self.invoke_cli([command,
              "--image", str(self.image_path), "--out-dir", str(self.output_dir),
-             "--password", self.password if password is None else password],
+             "--password", self.password if password is None else password])
+
+    def invoke_cli(self, arguments):
+        if getattr(self, "in_process", False):
+            from src import cli
+
+            with (patch.object(cli, "setup_console"), redirect_stdout(io.StringIO()) as stdout,
+                  redirect_stderr(io.StringIO()) as stderr):
+                code = cli.main(arguments)
+            return subprocess.CompletedProcess(arguments, code, stdout.getvalue(), stderr.getvalue())
+        return subprocess.run(
+            [sys.executable, "-B", "-m", "src.cli", *arguments],
             cwd=PROJECT_ROOT, capture_output=True, encoding="utf-8", timeout=30)
 
     def assert_exit(self, result, expected):
@@ -55,7 +68,15 @@ class CliIntegrityTests(unittest.TestCase):
 
     def tamper_image(self, inside=True):
         image = self.encrypted.copy()
-        y, x = (4, 4) if inside else (0, 0)
+        x, y, _, _ = self.metadata["regions"][0]["box"]
+        if not inside:
+            mask = np.zeros(image.shape[:2], dtype=bool)
+            for region in self.metadata["regions"]:
+                left, top, width, height = region["box"]
+                mask[top:top + height, left:left + width] = True
+            outside = np.flatnonzero(~mask)
+            self.assertGreater(outside.size, 0, "Bölgelerin dışında piksel bulunamadı.")
+            y, x = divmod(int(outside[0]), image.shape[1])
         image[y, x] ^= np.uint8(1)
         save_png(image, self.image_path)
 
@@ -143,14 +164,25 @@ class CliIntegrityTests(unittest.TestCase):
     def test_encrypt_still_writes_png_and_metadata(self):
         original_path = save_png(self.original, self.folder / "original.png")
         encrypted_dir = self.folder / "encrypted-output"
-        result = subprocess.run(
-            [sys.executable, "-B", "-m", "src.cli", "encrypt",
-             "--image", str(original_path), "--boxes", "4,4,12,10",
-             "--out-dir", str(encrypted_dir), "--password", self.password],
-            cwd=PROJECT_ROOT, capture_output=True, encoding="utf-8", timeout=30)
+        box = ",".join(map(str, self.metadata["regions"][0]["box"]))
+        result = self.invoke_cli(["encrypt", "--image", str(original_path), "--boxes", box,
+                                  "--out-dir", str(encrypted_dir), "--password", self.password])
         self.assert_exit(result, 0)
         self.assertTrue((encrypted_dir / "original_enc.png").is_file())
         self.assertTrue((encrypted_dir / "original_enc.meta.json").is_file())
+
+
+def run_cli_integrity_scenarios(original, encrypted, metadata, password):
+    """Var olan CLI testlerini verilen görüntüyle aynı süreçte tekrar kullanır."""
+    rows = []
+    for name in unittest.defaultTestLoader.getTestCaseNames(CliIntegrityTests):
+        case = CliIntegrityTests(name)
+        case.original, case.encrypted, case.metadata, case.password = original, encrypted, metadata, password
+        case.in_process = True
+        result = case.run()
+        failures = [str(test) + "\n" + detail for test, detail in result.failures + result.errors]
+        rows.append({"name": name, "success": result.wasSuccessful(), "detail": "\n".join(failures)})
+    return rows
 
 
 if __name__ == "__main__":

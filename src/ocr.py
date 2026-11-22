@@ -252,6 +252,8 @@ class TesseractOCR:
         self.command, self.model_dir = str(selected), Path(model_dir)
         self.scale, self.timeout = float(scale), float(timeout)
         self.profile, self.psm, self.preprocess, self.recover = profile, psm, preprocess, recover
+        self._retry_reader = None
+        self._retry_settings = None
         self._verify_models()
 
     def _verify_models(self):
@@ -342,10 +344,14 @@ class TesseractOCR:
                 unresolved[line] = group
         if not unresolved:
             return words
-        reader = TesseractOCR(command=self.command, model_dir=self.model_dir,
-                              scale=self.scale, timeout=self.timeout, profile="best",
-                              psm=self.psm, preprocess=self.preprocess, recover=self.recover)
-        alternatives = reader.read_words(gray)
+        settings = (self.command, self.model_dir, self.scale, self.timeout, self.psm, self.preprocess, self.recover)
+        if self._retry_settings != settings:
+            # Aynı profille yeniden okurken dil dosyalarının özetlerini tekrar hesaplama.
+            self._retry_reader = TesseractOCR(command=self.command, model_dir=self.model_dir,
+                                              scale=self.scale, timeout=self.timeout, profile="best",
+                                              psm=self.psm, preprocess=self.preprocess, recover=self.recover)
+            self._retry_settings = settings
+        alternatives = self._retry_reader.read_words(gray)
         replacements = {}
         for line, group in unresolved.items():
             x, y, width, height = _union_boxes([word.bbox for word in group])

@@ -23,8 +23,9 @@ class PowerShellRunnerTests(unittest.TestCase):
         shutil.copy2(PROJECT_ROOT / "run.ps1", self.folder / "run.ps1")
         self.probe = self.folder / "probe.py"
         self.probe.write_text(
-            "import json, sys\n"
-            "print(json.dumps({'prefix': sys.prefix, 'args': sys.argv[1:]}, ensure_ascii=False))\n"
+            "import json, os, sys\n"
+            "print(json.dumps({'prefix': sys.prefix, 'args': sys.argv[1:], "
+            "'unbuffered': os.environ.get('PYTHONUNBUFFERED')}, ensure_ascii=False))\n"
             "sys.exit(int(sys.argv[-1]))\n", encoding="utf-8")
 
     def create_environment(self, name):
@@ -72,3 +73,24 @@ class PowerShellRunnerTests(unittest.TestCase):
         result = self.run_runner()
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
         self.assertFalse((self.folder / "output").exists())
+
+    def test_unbuffered_is_enabled_for_python_and_previous_value_is_restored(self):
+        self.create_environment(".venv")
+        for previous, log in ((None, False), ("önceki", True)):
+            with self.subTest(previous=previous, log=log):
+                environment = os.environ.copy()
+                environment.pop("PYTHONUNBUFFERED", None)
+                if previous is not None:
+                    environment["PYTHONUNBUFFERED"] = previous
+                command = (
+                    "$previous = $env:PYTHONUNBUFFERED; "
+                    "& .\\run.ps1 -B .\\probe.py 7 " + ("-Log" if log else "") + "; "
+                    "$code = $LASTEXITCODE; "
+                    "if ($env:PYTHONUNBUFFERED -cne $previous) { exit 99 }; exit $code"
+                )
+                result = subprocess.run(
+                    [POWERSHELL, "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", command],
+                    cwd=self.folder, env=environment, capture_output=True, encoding="utf-8", timeout=30,
+                )
+                self.assertEqual(result.returncode, 7, result.stdout + result.stderr)
+                self.assertEqual(json.loads(result.stdout)["unbuffered"], "1")

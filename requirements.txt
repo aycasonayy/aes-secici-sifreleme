@@ -4,6 +4,8 @@ opencv-python>=4.12,<5
 numpy
 pillow
 matplotlib
+streamlit>=1.44,<2
+streamlit-image-coordinates>=0.4.1,<0.5
 # Ham YOLO veri setini hazırlayan experiments/prepare_selected.py için.
 PyYAML
 # OCR: Tesseract 5.5.3 + resmî tur/eng tessdata_fast ve eng tessdata_best modelleri.

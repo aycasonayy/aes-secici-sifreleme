@@ -34,8 +34,17 @@ def main():
         print(f"Deney hazırlanamadı: {error}")
         return 1
 
-    results = []
+    results = run_tamper_scenarios(original, encrypted, metadata, password, output_dir)
     print("Senaryo | Beklenen | Sonuç | ✔/✘")
+    for row in results:
+        print(f"{row['name']} | {row['expected']} | {row['detail']} | {'✔' if row['success'] else '✘'}")
+    print(f"{sum(row['success'] for row in results)}/10 senaryo beklenen şekilde tespit edildi")
+    return 0 if all(row["success"] for row in results) else 1
+
+
+def run_tamper_scenarios(original, encrypted, metadata, password, output_dir, *, wrong=None):
+    """Aynı bozulma senaryolarını verilen görüntüye uygular ve sonuçları döndürür."""
+    results = []
 
     def run_case(name, expected, action):
         """Bir senaryo başarısız olsa da kalanlarını çalıştırır."""
@@ -43,8 +52,7 @@ def main():
             success, detail = action(encrypted.copy(), copy.deepcopy(metadata))
         except Exception as error:
             success, detail = False, f"{type(error).__name__}: {error}"
-        results.append(bool(success))
-        print(f"{name} | {expected} | {detail} | {'✔' if success else '✘'}")
+        results.append({"name": name, "expected": expected, "detail": detail, "success": bool(success)})
 
     def intact(image, data):
         restored, report = decrypt_image(image, data, password)
@@ -53,7 +61,7 @@ def main():
 
     def wrong_password(image, data):
         try:
-            decrypt_image(image, data, password + "-wrong")
+            decrypt_image(image, data, password + "-wrong" if wrong is None else wrong)
         except WrongPasswordError:
             return True, "WrongPasswordError"
         return False, "Yanlış parola reddedilmedi"
@@ -153,8 +161,7 @@ def main():
     run_case("8. JPEG dönüşümü", "ImageFormatError", jpeg_conversion)
     run_case("9. Metadata yok", "MetadataError", missing_metadata)
     run_case("10. Gizli parola alanı", "MetadataError", secret_metadata)
-    print(f"{sum(results)}/10 senaryo beklenen şekilde tespit edildi")
-    return 0 if all(results) else 1
+    return results
 
 
 if __name__ == "__main__":

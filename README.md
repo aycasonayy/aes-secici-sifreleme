@@ -67,6 +67,19 @@ PowerShell “running scripts is disabled” hatası verirse şu komutu çalış
 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 ```
 
+## Arayüz
+
+Bağımlılıklar kurulduktan sonra PowerShell’de proje kökünden açın.
+
+```powershell
+.\run.ps1 -m streamlit run src/app.py
+```
+
+Görüntü yükleyip hassas bölgeleri tespit edin veya koordinatla ekleyin. Elle kutu
+eklemek için önizlemede kutunun karşılıklı iki köşesine tıklayın. Şifrelemeden
+önce düzenlenebilir tablodaki seçimi ve önizlemeyi kontrol edin. İkinci sekmede
+şifreli PNG ve gerekiyorsa ayrı metadata JSON dosyasıyla doğrulama veya çözme yapın.
+
 ## Kurulum
 
 Otomatik testleri proje kökünden tek komutla çalıştırabilirsiniz:

@@ -114,6 +114,44 @@ flowchart TD
     end
 ```
 
+## Birleşik tespit akışı
+
+Yüz önerileri varsayılan olarak YuNet, isteğe bağlı olarak Haar ile üretilir. Plaka
+için YOLOX-S, hassas metin için Tesseract ve biçim doğrulaması kullanılır. OCR
+çıktısı yalnızca kutu ve veri türü taşır, okunan T.C. kimlik numarası, telefon veya
+e-posta değeri kaydedilmez. Kullanılamayan dedektörler uyarıyla atlanır.
+
+CLI ve arayüz, otomatik kutuların dört kenarına varsayılan olarak kutu boyutunun %20’si kadar
+pay eklenir. Bu pay, tespit sınırının hemen dışında kalan hassas pikselleri kapsamak
+içindir. Kutular görüntü sınırına kırpılır ve aynı sınıfta IoU değeri 0,30’u aşan
+kutular birleştirilir. Farklı kişisel bilgi türleri birleşirse tek bir alt tür
+yazılmaz.
+
+Otomatik tespit bölge önerir ve son karar kullanıcıdadır. Ölçülen recall, örnek
+veri setinde varsayılan YuNet için [%60,92](yunet_comparison.md) ve plaka için
+[%68,18](plate_detection_results.md) olduğundan bazı bölgeler açıkta kalabilir.
+CLI’de `encrypt --auto --review` kutuları numaralı gösterir. Kullanıcı kutu
+numarasıyla çıkarabilir, `ekle` ile fareyle yeni kutu çizebilir ve `onay` vererek
+şifrelemeyi başlatabilir. `--auto` tek başına önerileri doğrudan şifrelemeye aktarır.
+
+## Arayüz
+
+Şifreleme sekmesinde kullanıcı görüntüyü yükler, otomatik tespiti başlatır ve
+önerileri koordinat tablosunda düzenler. Düzenlenmiş seçim önizlemede gösterilir.
+Parola ve tekrarı eşleşince kullanıcı şifrelemeyi başlatabilir. Çözme ve doğrulama
+sekmesi şifreli PNG’yi ve gerekiyorsa ayrı metadata JSON’u alır. Çözülmüş görüntü
+yalnızca parola, görüntü bütünlüğü ve tüm bölge kontrolleri başarılıysa sunulur.
+
+Arayüz, işleme ve indirme dosyalarını bellekte üretir. Parolalar maskeli alanlarda
+yalnızca işlem için tutulur, günlüğe veya dosyaya yazılmaz ve işlemden sonra alanlar
+temizlenir. Ortak önbellek yalnızca dedektör nesnelerini tutar.
+
+[Ölçüm raporu](detection_pipeline_results.md) %30 kenar payını öneriyor. CLI ve
+arayüz için %20 seçildi. %20’den %30’a geçişte en az %90 kapsanan kutuların oranı
+%62,23’ten %64,53’e çıkarken şifrelenen alan yaklaşık 2,5 kattan 2,9 kata yükseliyor.
+Bu noktada ek alanın getirisi azalıyor. Kalan açığın önemli bölümü hiç bulunamayan
+kutulardan kaynaklandığı için kenar payını artırmak tek başına yeterli değil.
+
 ## Tehdit Modeli ve Sınırlamalar
 
 Saldırganın şifreli PNG ve JSON dosyalarını okuyabildiği, kopyalayabildiği ve değiştirebildiği; parola ve türetilen anahtara erişemediği varsayılmaktadır. Amaç, seçilen bölgelerin içeriğini gizlemek ve bu bölgeler ile AAD kapsamındaki alanlarda yapılan değişiklikleri tespit etmektir.

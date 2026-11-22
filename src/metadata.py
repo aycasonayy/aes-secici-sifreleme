@@ -143,18 +143,23 @@ def load_metadata(image_path):
 
 def embed_metadata_in_png(png_path, metadata):
     """Doğrulanmış üst veriyi PNG metin bloğuna ekler."""
+    write_png_metadata(png_path, png_path, metadata)
+
+
+def write_png_metadata(source_png, target_png, metadata):
+    """PNG metin bloğunu dosya yoluna veya bellek akışına yazar."""
     from PIL import Image
     from PIL.PngImagePlugin import PngInfo
 
     validate_metadata(metadata)
     info = PngInfo()
     info.add_text("aes_selective_meta", json.dumps(metadata, ensure_ascii=False))
-    with Image.open(png_path) as source:
+    with Image.open(source_png) as source:
         if source.format != "PNG":
             raise MetadataError("Metadata yalnızca PNG görüntüsüne gömülebilir.")
         source.load()
         image = source.copy()
-    image.save(png_path, format="PNG", pnginfo=info)
+    image.save(target_png, format="PNG", pnginfo=info)
 
 
 def read_metadata_from_png(png_path):
